@@ -3830,7 +3830,7 @@ html.pc-dense .undo-bar{max-width:520px;margin:0 auto}
 }
 
 /* ── 設定：テーマ切り替えボタン ── */
-.theme-toggle{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 16px 14px}
+.theme-toggle{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 16px 14px}
 .theme-opt{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 6px 10px;border-radius:12px;
   border:1.5px solid var(--sep);background:var(--card);cursor:pointer;font-family:inherit;
@@ -4039,6 +4039,218 @@ html.is-pwa .navbar,html.is-pwa .tab-bar{-webkit-backdrop-filter:none !important
 /* 埋め込みの高さが低くても、ガイドの吹き出しのボタンが画面外に出て押せなくならないように */
 .ob-bubble{max-height:calc(100% - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 
+
+/* ══════════════════════════════════════════════════════════════
+   ソフト＆パープル（html.theme-sf）
+   温かみのあるオフホワイトの背景に、大きく角を丸めた白いカード、
+   やわらかい影、落ち着いた紫を1色だけアクセントに使う配色。
+   色まわり（変数）はどの画面幅でも効かせ、レイアウトの見た目
+   （大きな見出し・浮いたタブバー・ゆったりした余白）はスマホ縦画面だけに当てる。
+   ══════════════════════════════════════════════════════════════ */
+html.theme-sf{
+  --bg:#F4F3F0; --card:#FFFFFF;
+  --blue:#5A44D0; --blue-d:#4A36B8; --blue-bg:#EEEBFB; --blue-bd:rgba(90,68,208,.16);
+  --red:#E5484D;
+  --plan:#5A44D0; --plan-d:#4A36B8; --plan-bg:#EEEBFB; --plan-bd:rgba(90,68,208,.16);
+  --lbl:#1D1B24; --lbl2:rgba(45,40,60,.56); --lbl3:rgba(45,40,60,.36); --icon-muted:rgba(45,40,60,.5);
+  --sep:rgba(45,40,60,.075); --fill:rgba(45,40,60,.05);
+  --shadow:0 1px 2px rgba(35,30,60,.03),0 10px 28px -12px rgba(35,30,60,.13);
+  --shadow-sm:0 1px 2px rgba(35,30,60,.03),0 6px 18px -10px rgba(35,30,60,.12);
+  --shadow-lg:0 10px 20px -6px rgba(35,30,60,.1),0 28px 56px -16px rgba(35,30,60,.24);
+  --card-bd:1px solid rgba(35,30,60,.025);
+  --r:22px;
+  --sf-grad:linear-gradient(135deg,#3A2A9C 0%,#5A44D0 52%,#7F68EC 100%);
+  --sf-glow:0 8px 20px -12px rgba(90,68,208,.55);
+  background:#F4F3F0;
+}
+html.theme-sf body{background:var(--bg)}
+@media (min-width:520px){ html.theme-sf{ background:#E7E5E0; } }
+html.theme-sf.is-desktop-layout{ background:#E7E5E0; }
+
+/* ── 色：青の直書き部分を紫に揃える ── */
+html.theme-sf .hero:not(.all-done),
+html.theme-sf .hero[style*="#4C1D95"],
+html.theme-sf .hero[style*="#1740B0"],
+html.theme-sf .achiev-hero,
+html.theme-sf .settings-hero{background:var(--sf-grad) !important;box-shadow:var(--sf-glow) !important}
+html.theme-sf .hero::before,html.theme-sf .achiev-hero::before,html.theme-sf .settings-hero::before{background:rgba(255,255,255,.07)}
+html.theme-sf .float-fab{background:var(--sf-grad);box-shadow:0 10px 24px -8px rgba(90,68,208,.6),0 2px 6px rgba(90,68,208,.2)}
+html.theme-sf .float-fab:active{box-shadow:0 4px 12px -4px rgba(90,68,208,.5)}
+html.theme-sf .sheet-ok,
+html.theme-sf .expired-plan-keep,
+html.theme-sf [style*="linear-gradient(145deg,#4F8EF7,#1D4ED8)"]{background:var(--blue) !important;box-shadow:0 8px 18px -8px rgba(90,68,208,.6) !important}
+html.theme-sf .btn-ok{box-shadow:0 6px 16px -8px rgba(90,68,208,.6)}
+html.theme-sf .btn-ok[onclick="openNewStudySheet()"]{background:var(--blue) !important;box-shadow:0 8px 18px -8px rgba(90,68,208,.6) !important}
+html.theme-sf .btn-start{border-color:transparent}
+html.theme-sf .card.due{border-left-color:var(--blue)}
+html.theme-sf .plan-row.due{background:linear-gradient(90deg,rgba(90,68,208,.06),transparent 60%)}
+html.theme-sf .study-bar-fill.tier-1{background:linear-gradient(180deg,#B9ADF5,var(--blue));box-shadow:0 2px 10px rgba(90,68,208,.3)}
+html.theme-sf .icrop-btn-ok{box-shadow:0 2px 10px rgba(90,68,208,.3)}
+html.theme-sf .pwa-icon{background:var(--sf-grad)}
+html.theme-sf .undo-bar-prog{background:#A898F2}
+html.theme-sf .undo-btn{background:rgba(168,152,242,.22);color:#BEB2F7}
+html.theme-sf .empty-icon{background:var(--blue-bg);box-shadow:none;color:var(--blue)}
+html.theme-sf .chip{border-color:transparent}
+html.theme-sf .step-dot.active{box-shadow:0 0 0 3px rgba(90,68,208,.18)}
+
+/* ── カード・リスト：角を大きく、枠線をなくして影だけで浮かせる ── */
+html.theme-sf .card,
+html.theme-sf .settings-section,
+html.theme-sf .prog-card,
+html.theme-sf .tag-prog-card,
+html.theme-sf .todo-inline-card,
+html.theme-sf .cal-wrap,
+html.theme-sf .cal-toggle{border-radius:var(--r)}
+html.theme-sf .settings-section,
+html.theme-sf .prog-card,
+html.theme-sf .tag-prog-card,
+html.theme-sf .todo-inline-card{box-shadow:var(--shadow-sm)}
+
+/* ── トグル・セグメント・チップ ── */
+html.theme-sf .settings-switch{background:rgba(45,40,60,.1)}
+html.theme-sf .settings-switch.on{background:var(--blue)}
+html.theme-sf .seg{background:rgba(45,40,60,.055);border-radius:14px;padding:4px;gap:4px}
+html.theme-sf .seg-btn{border-radius:11px}
+html.theme-sf .seg-btn.on{font-weight:700;box-shadow:0 1px 2px rgba(35,30,60,.06),0 4px 12px -4px rgba(35,30,60,.14)}
+html.theme-sf .tagf-chip{border-color:transparent;box-shadow:var(--shadow-sm)}
+html.theme-sf .tagf-chip.all.active{background:var(--blue);border-color:var(--blue)}
+
+/* ── シート・モーダル ── */
+html.theme-sf .sheet{border-radius:28px 28px 0 0}
+html.theme-sf .sheet-inp,
+html.theme-sf .edit-modal-inp{border-radius:14px}
+html.theme-sf .theme-opt{border-radius:16px}
+html.theme-sf .theme-opt.on{border-color:var(--blue)}
+
+/* ══ ここからスマホ縦画面だけ（PCのサイドバー表示・スマホ横画面のレールでは変えない） ══ */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout){
+  --tab-h:78px; /* 浮いたタブバーぶん、トースト・追加ボタンなどを上に逃がす */
+}
+
+/* ナビバー：背景と一体化させ、境目の線や影をなくす。タイトルは大きく太く */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .navbar{
+  background:var(--bg);border-bottom:none;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-inner{padding:16px 20px 10px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-title{
+  font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif;
+  font-size:25px;font-weight:800;color:var(--lbl);letter-spacing:-.2px;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) #nav-icon{
+  border:none !important;border-radius:13px !important;background:var(--card) !important;color:var(--blue) !important;
+  box-shadow:var(--shadow-sm);
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-actions button[aria-label="ToDoを追加"],
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-actions .nav-tag-btn{
+  background:var(--card) !important;border:none !important;color:var(--blue) !important;
+  padding:8px 13px 8px 10px !important;box-shadow:var(--shadow-sm);
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-date{font-weight:600}
+
+/* 本文：左右の余白を少し広げ、下は浮いたタブバーにかからないぶん空ける */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .panel{
+  padding:8px calc(18px + var(--safe-right)) calc(130px + var(--safe-bottom)) calc(18px + var(--safe-left));
+}
+
+/* セクション見出し：大文字の英字風ではなく、灰色の太字の小見出しに */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .sec{
+  font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:none;
+  color:var(--lbl2);padding:0 6px;margin:24px 0 10px;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .sec.sec-first{margin-top:6px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .today-grid .sec{margin:20px 4px 4px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .today-grid .sec.sec-first{margin-top:4px}
+
+/* ヒーロー：角を大きく、ゆったり */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .hero,
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .achiev-hero,
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-hero{
+  border-radius:26px;padding:22px 22px;margin-bottom:16px;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .hero-msg{font-size:19px;font-weight:800;letter-spacing:.1px}
+
+/* カード：内側の余白を広げる */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .cw{margin-bottom:12px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card{padding:16px 18px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .today-grid .card{padding:14px 14px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-section{margin-bottom:14px}
+
+/* 設定の行：高さを取り、区切り線は左を空けたインセット線に */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row{
+  padding:17px 20px;min-height:62px;border-bottom:none;position:relative;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row:not(:last-child)::after{
+  content:'';position:absolute;left:20px;right:0;bottom:0;height:1px;background:var(--sep);pointer-events:none;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row-icon{
+  border-radius:12px;background:var(--blue-bg) !important;color:var(--blue) !important;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row-title{font-size:16px}
+
+/* 主要ボタン：少し大きく丸く */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .btn-ok,
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .btn-start{border-radius:14px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .sheet-ok{border-radius:16px}
+
+/* 追加ボタン：浮いたタブバーの上に置く */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .float-fab{
+  right:calc(22px + var(--safe-right));bottom:calc(var(--tab-h) + var(--safe-bottom) + 18px);
+}
+
+/* 状態を表す左端の色線：大きな角丸に沿って曲がらないよう、内側の短い縦バーに置き換える */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.todo,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.over,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.due,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.fwd,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.plan{border-left:var(--card-bd)}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.todo::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.over::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.due::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.fwd::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.plan::after{
+  content:'';position:absolute;left:0;top:20px;width:4px;height:26px;border-radius:0 4px 4px 0;pointer-events:none;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.todo::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.fwd::after{background:#F59E0B}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.over::after{background:var(--red)}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.due::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.plan::after{background:var(--blue)}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tagf-wrap{padding-top:12px}
+
+/* タブバー：画面下から少し浮いた白いピル。選択中のタブは淡い紫のピルで囲む */
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-bar{
+  position:absolute;left:calc(14px + var(--safe-left));right:calc(14px + var(--safe-right));
+  bottom:calc(10px + var(--safe-bottom));
+  height:66px;padding:6px;gap:2px;
+  background:rgba(255,255,255,.96);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border:none;border-radius:33px;
+  box-shadow:0 1px 2px rgba(35,30,60,.05),0 14px 34px -10px rgba(35,30,60,.22),0 0 0 1px rgba(35,30,60,.035);
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn{
+  height:100%;min-height:0;padding:0;gap:4px;border-radius:27px;
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn::before{
+  top:0;left:0;width:100%;height:100%;border-radius:27px;
+  background:var(--blue-bg);transform:scale(.86);
+}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn.on::before{transform:scale(1)}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn svg{width:23px;height:23px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn.on svg{transform:none}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-lbl{font-size:10.5px;font-weight:700;letter-spacing:.2px}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn.on{color:var(--blue)}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tbadge{top:6px;left:calc(50% + 8px);box-shadow:0 0 0 2px #fff}
+
+/* ══ 文字を減らす：説明の小さな文字や、見出しと重複する表示を出さない ══ */
+.cal-toggle-sub,.plan-add-cta-sub,.backup-reminder-sub{display:none !important}
+#p-today .card-when-chip:not(.over):not(.fwd){display:none}
+#p-today .card-status-row:empty{display:none}
+.today-grid .card-status-row .step-mini{padding:4px 4px 4px 3px}
+/* 設定：説明文はふだん隠し、ⓘを押したときだけ出す */
+.settings-row-title .sr-info{display:inline-flex;vertical-align:-2px;margin-left:6px;padding:2px;border:none;background:none;color:var(--lbl3);cursor:pointer;border-radius:50%}
+.settings-row-title .sr-info:active{opacity:.5}
+.settings-row .sr-tip{display:none}
+.settings-row.show-sub .sr-tip{display:block;animation:fadeInUp .2s var(--ease-out) both}
+.settings-row.show-sub .sr-info{color:var(--blue)}
+.today-grid .card-status-row .step-mini{gap:5px}
+.today-grid .card-status-row .step-mini-dots{gap:3px}
+/* 仕事モード：右上は「＋タグ」（タグ別カードを増やす）。「＋ToDo」は各カードの＋から追加する */
+.nav-tag-btn{display:none !important}
+html.work-mode .nav-tag-btn{display:flex !important}
+html.work-mode .nav-actions button[aria-label="ToDoを追加"]{display:none !important}
+/* 仕事モードで今日タブがタグ別表示のときは、各カードに＋があるので右下の＋は出さない */
+html.work-mode.wm-board-today .float-fab{display:none !important}
 </style>
 <script>
 /* ══ 埋め込み（Notion等のiframe）互換レイヤー ══════════════════
@@ -4166,10 +4378,13 @@ try{
   if(!localStorage.getItem('fukushu-theme-reset-rm-1')){ localStorage.setItem('fukushu-theme-v1','rm'); localStorage.setItem('fukushu-theme-reset-rm-1','1'); }
   /* v4.8.x（2026-11）：一度だけ、全員をレッド＆ホワイトに切り替える（以後は各自の選択を尊重） */
   if(!localStorage.getItem('fukushu-theme-reset-mu-1')){ localStorage.setItem('fukushu-theme-v1','mu'); localStorage.setItem('fukushu-theme-reset-mu-1','1'); }
+  /* v4.9（2026-12）：一度だけ、全員をソフト＆パープルに切り替える（以後は各自の選択を尊重） */
+  if(!localStorage.getItem('fukushu-theme-reset-sf-1')){ localStorage.setItem('fukushu-theme-v1','sf'); localStorage.setItem('fukushu-theme-reset-sf-1','1'); }
 }catch(_){}
 try{ var _t=localStorage.getItem('fukushu-theme-v1'); /* 未設定ならレッド＆ホワイトを既定にする */
   var _tm=document.querySelector('meta[name="theme-color"]');
-  if(_t==='rm'){ document.documentElement.classList.add('theme-rm'); _tm.setAttribute('content','#FFFFFF'); }
+  if(_t==='sf'){ document.documentElement.classList.add('theme-sf'); _tm.setAttribute('content','#F4F3F0'); }
+  else if(_t==='rm'){ document.documentElement.classList.add('theme-rm'); _tm.setAttribute('content','#FFFFFF'); }
   else if(_t==='p5'){ document.documentElement.classList.add('theme-p5'); _tm.setAttribute('content','#131215'); }
   else if(_t!=='default'){ document.documentElement.classList.add('theme-mu'); _tm.setAttribute('content','#FFFFFF'); } }catch(_){}
 /* Notionなどに埋め込まれて表示されているか（?embed=1 / ?embed=0 で強制も可） */
@@ -4230,6 +4445,9 @@ try{ var _pc=null, _q=new URLSearchParams(location.search).get('pc');
           </button>
           <button onclick="openTodoAddSheet()" aria-label="ToDoを追加" style="background:var(--blue-bg);border:1px solid var(--blue-bd);cursor:pointer;padding:5px 10px 5px 8px;color:var(--blue-d);display:flex;align-items:center;gap:4px;border-radius:100px;font-size:12.5px;font-weight:700;transition:opacity .12s" id="todo-add-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>ToDo
+          </button>
+          <button onclick="openTagAdd()" class="nav-tag-btn" aria-label="タグを追加" style="background:var(--blue-bg);border:1px solid var(--blue-bd);cursor:pointer;padding:5px 10px 5px 8px;color:var(--blue-d);display:flex;align-items:center;gap:4px;border-radius:100px;font-size:12.5px;font-weight:700;transition:opacity .12s">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>タグ
           </button>
           <div class="nav-date" id="nav-date" onclick="openCalendarFromNav()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" role="button" tabindex="0" aria-label="カレンダーを開く" style="cursor:pointer"></div>
         </div>
@@ -4434,8 +4652,8 @@ try{ var _pc=null, _q=new URLSearchParams(location.search).get('pc');
    B5 fix: define proper large/small variants, no string.replace() hacks
 ══════════════════════════════════════════ */
 /* ══ App version ════════════════════════ */
-const APP_VERSION = 'v4.8.4';
-const APP_BUILD   = '2026-11-18';
+const APP_VERSION = 'v4.9.0';
+const APP_BUILD   = '2026-12-01';
 
 const IC = {
   check:      `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
@@ -5686,7 +5904,7 @@ function planCardHtml(p, opts){
     // Bug fix: 以前は自分のペースの目標を compact でも常に表示していたため、
     // 正方形カードの高さに収まらず、下端がはみ出す／内容が中途半端に見切れる不具合があった。
     const showPace = paceLbl && (!compact || p.done || over);
-    const okLabel = compact ? '1個完了' : (opts.todayMode?'時間を記録して1個完了':'1個完了にする');
+    const okLabel = '1個完了';
     const snoozeBtn = opts.hideSnooze?'':(compact
       ? `<button class="btn-snooze" onclick="openPlanSnooze('${p.id}')" aria-label="延期">${IC.moon}</button>`
       : `<button class="btn-snooze" onclick="openPlanSnooze('${p.id}')">${IC.moon} 延期</button>`);
@@ -5727,7 +5945,7 @@ function planCardHtml(p, opts){
     : p.type==='weekday' ? '毎週 '+(p.weekdays||[]).slice().sort().map(d=>WD_LABELS[d]).join('・')
     : p.type==='schedule' ? `全${(p.schedule||[]).length}件中${(p.schedule||[]).filter(x=>x.done).length}件完了`
     : `${p.intervalDays}日ごと`;
-  const okLabel2 = compact ? '完了にする' : (opts.todayMode?'時間を記録して完了':'完了にする');
+  const okLabel2 = '完了';
   const snoozeBtn2 = compact
     ? `<button class="btn-snooze" onclick="openPlanSnooze('${cardId}')" aria-label="延期">${IC.moon}</button>`
     : `<button class="btn-snooze" onclick="openPlanSnooze('${cardId}')">${IC.moon} 延期</button>`;
@@ -5990,21 +6208,17 @@ function rPlan(){
   const addCtaHtml = `<button class="plan-add-cta" onclick="openPlanSheet()">
     <span class="plan-add-cta-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
     <span class="plan-add-cta-txt">
-      <span class="plan-add-cta-ttl">新しい計画を立てる</span>
+      <span class="plan-add-cta-ttl">計画を追加</span>
       <span class="plan-add-cta-sub">毎日・曜日指定・間隔・目標から選べます</span>
     </span>
   </button>`;
 
   if(!PLAN.length){
     el.innerHTML=`
-      <div class="hero" style="background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 55%,#A78BFA 100%)">
-        <div class="hero-msg">勉強計画を立てましょう</div>
-        <div class="hero-sub" style="margin-top:6px">下のボタンから最初の計画を追加できます</div>
-      </div>
       ${addCtaHtml}
       <div class="empty">
         <div class="empty-icon">${IC.calendarLg}</div>
-        <p>「計画」タブでは学習計画を立てて<br>内容を確認できます<br>今日やるタスクは「今日」タブに表示されます</p>
+        <p>まだ計画はありません</p>
       </div>`;
     return;
   }
@@ -6035,10 +6249,7 @@ function rPlan(){
     </div>
   </div>` : '';
 
-  const heroHtml = `<div class="hero" style="background:linear-gradient(135deg,#4C1D95 0%,#7C3AED 55%,#A78BFA 100%)">
-    <div class="hero-msg">勉強計画をたてましょう！</div>
-    ${dueCount?`<div class="hero-sub" style="margin-top:6px">今日やることは「今日」タブで確認・完了できます</div>`:''}
-  </div>`;
+  const heroHtml = ''; // 見出しカードは出さない（文字を減らすため）
 
   const barHtml = heroHtml + tagFilterHtml;
 
@@ -8814,10 +9025,7 @@ function _rTodayMain(list, hasActive, allDone){
     if(duePlan.length || forwardPushPlan.length){
       // 復習は無いが計画タスク・前倒し提案がある場合はそれを表示
       const msg = isWorkMode() ? '今日のタスクがあります' : (hasActive ? '今日の復習は完了しました！' : '今日の計画タスクがあります');
-      el.innerHTML=bannerHtml+`
-        <div class="hero">
-          <div class="hero-msg">${msg}</div>
-        </div>`+todayTagFilterBar+wrap(todoCardsHtml+duePlanSecHtml()+forwardPushSecHtml()+longtermTodoCardsHtml)+todayDoneAccHtml();
+      el.innerHTML=bannerHtml+todayTagFilterBar+wrap(todoCardsHtml+duePlanSecHtml()+forwardPushSecHtml()+longtermTodoCardsHtml)+todayDoneAccHtml();
       _restoreTodayTagfScroll(el);
       return;
     }
@@ -8835,18 +9043,16 @@ function _rTodayMain(list, hasActive, allDone){
         <div class="hero all-done" style="text-align:center">
           ${allDoneIconHtml}
           <div class="hero-msg">今日もお疲れ様です</div>
-          <div class="hero-sub" style="margin-top:6px">ナイスファイト！！</div>
           ${streakLineHtml}
         </div>`+todayTagFilterBar+wrap(todoCardsHtml+longtermTodoCardsHtml)+todayDoneAccHtml();
     } else {
       el.innerHTML=bannerHtml+`
         <div class="hero">
           <div class="hero-msg">${isWorkMode()?'ToDoを追加しましょう':'単元を追加しましょう'}</div>
-          <div class="hero-sub" style="margin-top:6px">${isWorkMode()?'右上の「＋ToDo」から登録できます':'「予定」タブから最初の単元を登録できます'}</div>
+          <div class="hero-sub" style="margin-top:6px">${isWorkMode()?'右上の「＋ToDo」から':'「予定」タブから追加'}</div>
         </div>`+todayTagFilterBar+wrap(todoCardsHtml+longtermTodoCardsHtml)+`
         <div class="empty">
           <div class="empty-icon">${IC.calendarLg}</div>
-          <p>復習したい単元を追加すると<br>スケジュールが自動で組まれます</p>
         </div>`+todayDoneAccHtml();
     }
     _restoreTodayTagfScroll(el);
@@ -8863,11 +9069,8 @@ function _rTodayMain(list, hasActive, allDone){
   const heroMsgText = isRareMsg
     ? `${totalTaskCount} 件のタスクがあるZOY⭐️（レア）`
     : `${totalTaskCount} 件のタスクがあります`;
-  let html=bannerHtml+`
-    <div class="hero">
-      <div class="hero-msg">${heroMsgText}</div>
-      ${overSub}
-    </div>`+todayTagFilterBar;
+  // 件数の見出しカードは出さない（件数はタブのバッジと各見出しで分かるため）
+  let html=bannerHtml+todayTagFilterBar;
   const filteredOverdue=overdue;
   const filteredDueToday=dueToday;
 
@@ -8914,12 +9117,27 @@ function rToday(list, hasActive, allDone){
   if(nt) nt.textContent = _todayPeek ? '明日のタスク' : TABS.today;
   _pcMoveHeroToNav();
   _bindTodayPeekSwipe();
+  _syncWorkBoardFab();
   layoutTagBoard();
   fitTodayPanel();
 }
 
 /* PC向け表示：今日タブの見出しカード（「今日の計画タスクがあります」など）を
    ヘッダーのアイコン・タイトルの位置へ移し、タスク一覧に使える高さを増やす */
+/* 仕事モード：右上の「＋タグ」。タグ管理を開いて、新しいタグ名の入力欄にすぐ打てるようにする */
+function openTagAdd(){
+  openTagMgr();
+  setTimeout(()=>{ const i=document.getElementById('tag-add-inp'); if(i) i.focus({preventScroll:true}); }, 320);
+}
+/* 仕事モードかつ今日タブのタグ別表示のときだけ、右下の＋を隠すための印をhtmlに付け外しする */
+function _syncWorkBoardFab(){
+  try{
+    const onToday = (document.querySelector('.tab-btn.on')?.dataset?.tab||'today')==='today';
+    const on = isWorkMode() && getTodayLayout()==='board' && onToday && !_todayPeek;
+    document.documentElement.classList.toggle('wm-board-today', on);
+  }catch(_){}
+}
+
 function _pcMoveHeroToNav(){
   const slot=document.getElementById('nav-hero-slot');
   const nt=document.getElementById('nav-title');
@@ -9182,15 +9400,22 @@ function rTodayTomorrow(){
 // ヒーローの横スワイプ：指に1:1で追従し、離した位置／勢いで切り替えるか戻すかを決める
 function _bindTodayPeekSwipe(){
   const panel=document.getElementById('p-today');
-  const hero=document.querySelector('#nav-hero-slot > .hero') || (panel && panel.querySelector('.hero'));
-  if(!hero || hero._peekBound) return;
-  hero._peekBound=true;
+  if(!panel) return;
+  // 今日タブの件数カード（ヒーロー）を廃止したため、上部のナビバー（「今日のタスク」の見出し）を
+  // スワイプの受け口にする。明日ビューの見出しカードがあるときは、そちらでも従来どおりスワイプできる。
+  const navb=document.querySelector('.navbar');
+  const hero=document.querySelector('#nav-hero-slot > .hero') || panel.querySelector('.hero');
+  [navb, hero].forEach(el=>{ if(el && !el._peekBound){ el._peekBound=true; _attachTodayPeekSwipe(el, panel); } });
+}
+function _attachTodayPeekSwipe(hero, panel){
   let sx=null, sy=null, axis=null, dx=0, t0=0;
   const W=()=>panel.clientWidth||360;
   const dirOK=v=>_todayPeek ? v>0 : v<0; // 今日→明日は左へ、明日→今日は右へ
 
   function start(x,y){
     if(panel._peekAnimating) return false;
+    // ナビバーは全タブ共通なので、今日タブを開いているときだけ反応させる
+    if(document.querySelector('.tab-btn.on')?.dataset?.tab!=='today') return false;
     sx=x; sy=y; axis=null; dx=0; t0=performance.now();
     return true;
   }
@@ -9599,7 +9824,7 @@ function rUpcoming(list){
   const addReviewCtaHtml = `<button class="plan-add-cta" onclick="openSheet()">
     <span class="plan-add-cta-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
     <span class="plan-add-cta-txt">
-      <span class="plan-add-cta-ttl">新しい復習を設定する</span>
+      <span class="plan-add-cta-ttl">単元を追加</span>
       <span class="plan-add-cta-sub">単元を追加して復習スケジュールを組めます</span>
     </span>
   </button>`;
@@ -9665,7 +9890,7 @@ let _studyWeekTrendOpen = false;
 /* 総勉強時間の「豪華さ」段階。50hごとにレベルアップ、1000hで最高段階（打ち止め） */
 const STUDY_HERO_STEP  = 50;   // h刻み
 const STUDY_HERO_MAXH  = 1000; // 最大（この時間で頭打ち＝最高演出）
-const STUDY_HERO_NAMES = ['はじめの一歩','ビギナー','習慣化','情熱','加速','エキスパート','上級者','熟練','集中力','クリスタル','サファイア','ブロンズマスター','精鋭','シルバーマスター','ベテラン','ゴールドマスター','達人','ロイヤル','伝説級','レジェンド'];
+const STUDY_HERO_NAMES = ['はじめの一歩','ビギナー','習慣化','情熱','加速','エキスパート','上級者','熟練','一心不乱','ブレイクスルー','疾風迅雷','オーバードライブ','不撓不屈','インフィニティ','獅子奮迅','アルティメット','前人未到','グランドマスター','天下無双','レジェンド'];
 const STUDY_HERO_EMJS  = ['🌱','🌿','🍃','🔥','⚡','⭐','🌟','💫','🎯','💎','🔷','🏅','🎖️','🥈','🛡️','🥇','🔱','👑','🌌','🏆'];
 const STUDY_HERO_TIER_COUNT = STUDY_HERO_MAXH / STUDY_HERO_STEP; // 20段階
 function _studyHeroTierAt(idx){
@@ -9712,7 +9937,7 @@ function rStudy(){
     ? STUDY_LOGS.reduce((min,l)=>(l.date<min?l.date:min), STUDY_LOGS[0].date)
     : null;
   const startDateLabel = startDateStr
-    ? (()=>{ const d=new Date(startDateStr+'T00:00:00'); return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日から`; })()
+    ? '' // 「〇年〇月〇日から」は表示しない（文字を減らすため）
     : '';
 
   // アイコン表示
@@ -9736,7 +9961,7 @@ function rStudy(){
     <div style="display:flex;align-items:flex-start;gap:12px;position:relative;z-index:1">
       ${iconHtml}
       <div style="min-width:0;flex:1">
-        <div class="hero-msg" style="font-size:14px;font-weight:600;opacity:.85">今までの総勉強時間</div>
+        <div class="hero-msg" style="font-size:14px;font-weight:600;opacity:.85">総勉強時間</div>
         ${startDateLabel?`<div style="font-size:12px;color:rgba(255,255,255,.7);margin-top:2px">${startDateLabel}</div>`:''}
         <div style="font-size:30px;font-weight:800;color:#fff;font-family:'Outfit',sans-serif;line-height:1.15;margin-top:6px">${fmtMinutesJa(totalAllMins)}</div>
       </div>
@@ -9746,7 +9971,7 @@ function rStudy(){
   // 新規勉強記録ボタン
   html += `<button onclick="openNewStudySheet()" class="btn-ok" style="width:100%;border-radius:14px;padding:15px;font-size:16px;margin-bottom:12px;justify-content:center;gap:8px;background:#0EA874;box-shadow:0 2px 10px rgba(14,168,116,.3)">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-    新しく勉強したことを記録
+    記録する
   </button>`;
 
   // 週間グラフ
@@ -9763,16 +9988,16 @@ function rStudy(){
       if(b.date !== a.date) return b.date.localeCompare(a.date);
       return b.id.localeCompare(a.id);
     });
-    html += `<div class="sec" style="margin-top:16px">勉強の記録（${STUDY_LOGS.length}件）</div>`;
+    html += `<div class="sec" style="margin-top:16px">記録</div>`;
     html += `<div class="chat-thread-wrap">${_studyLogsGroupedHtml(allLogsSorted.slice(0,PREVIEW_COUNT), t)}</div>`;
     if(allLogsSorted.length > PREVIEW_COUNT){
       html += `<button onclick="openAllLogsSheet()" style="width:100%;background:var(--card);border:none;border-radius:var(--r);padding:13px 16px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:var(--shadow-sm);font-family:inherit;font-size:13px;font-weight:700;color:var(--blue);margin-top:8px">
-        すべての記録を見る（${allLogsSorted.length}件）
+        すべて見る
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </button>`;
     }
   } else {
-    html+=`<div class="empty"><div class="empty-icon" style="background:var(--blue-bg)">${IC.clockLg}</div><h3>まだ記録がありません</h3><p>復習カードの「記録」ボタンか<br>上の追加ボタンから記録しましょう</p></div>`;
+    html+=`<div class="empty"><div class="empty-icon" style="background:var(--blue-bg)">${IC.clockLg}</div><h3>まだ記録がありません</h3><p>上の「記録する」から記録できます</p></div>`;
   }
 
   // 週間合計の推移（折りたたみ式）
@@ -9895,7 +10120,7 @@ function _studyLogRowHtml(l){
       <div class="chat-bubble-title">${esc(titleDisp)}</div>
       <div class="chat-bubble-meta">
         <span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:13px;color:#7C3AED">⏱ ${fmtMinutes(l.minutes)}</span>
-        ${timeStr ? `<span style="color:var(--lbl3)">・${timeStr}記録</span>` : ''}
+        
         ${l.note ? `<span>・${esc(l.note)}</span>` : ''}
       </div>
       ${tagChips ? `<div class="chat-bubble-tags">${tagChips}</div>` : ''}
@@ -10215,13 +10440,12 @@ function _studyWeekHtml(){
       ? `width:100%;height:${barH}px;border-radius:4px 4px 0 0;transition:height .3s;${isToday?'outline:2px solid var(--blue);outline-offset:1px;':''}`
       : `width:100%;height:${barH}px;background:${isToday?'var(--blue)':'var(--blue-bg)'};border-radius:4px 4px 0 0;border:${isToday||m===0?'none':'1.5px solid var(--blue-bd)'};transition:height .3s`;
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
-      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;line-height:1.25;color:${labelColor};min-height:26px;display:flex;align-items:flex-end;justify-content:center;text-align:center">${m>0?fmtMinutes(m):''}</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;line-height:1.25;color:${labelColor};min-height:26px;display:flex;align-items:flex-end;justify-content:center;text-align:center">${(m>0&&isToday)?fmtMinutes(m):''}</div>
       <div style="width:100%;height:${BAR_MAX_H}px;display:flex;align-items:flex-end">
         <div class="study-bar-fill${tier>0?` tier-${tier}`:''}" style="${fillStyle}">${badge?`<span class="study-bar-badge" style="display:flex;color:${labelColor}">${badge}</span>`:''}</div>
       </div>
       <div style="display:flex;flex-direction:column;align-items:center;gap:1px">
         <div style="font-size:11px;font-weight:${isToday?'700':'500'};color:${isToday?'var(--blue)':'var(--lbl3)'}">${dayLabel}</div>
-        <div style="font-family:'Outfit',sans-serif;font-size:8.5px;font-weight:${isToday?'700':'500'};color:${isToday?'var(--blue)':'var(--lbl3)'};opacity:${isToday?'1':'.7'}">${dateLabel}</div>
       </div>
     </div>`;
   }).join('');
@@ -10229,7 +10453,7 @@ function _studyWeekHtml(){
   const weekTotal = bars.reduce((s,b)=>s+b.m,0);
   const weekAvg = Math.round(weekTotal/days);
   return `<div class="settings-section" style="margin-bottom:10px;padding:16px 16px 12px">
-    <div style="font-size:15px;font-weight:700;color:var(--lbl);margin-bottom:12px">平均勉強時間　<span style="font-family:'Outfit',sans-serif;font-weight:800;color:#7C3AED">${fmtMinutesJa(weekAvg)}</span></div>
+    <div style="font-size:15px;font-weight:700;color:var(--lbl);margin-bottom:12px">1日平均　<span style="font-family:'Outfit',sans-serif;font-weight:800;color:#7C3AED">${fmtMinutesJa(weekAvg)}</span></div>
     <div style="display:flex;gap:6px;align-items:flex-end">${barHtml}</div>
   </div>`;
 }
@@ -10348,7 +10572,7 @@ function _studyTagBreakdownHtml(){
   const entries=Object.entries(tagMins).sort((a,b)=>b[1]-a[1]);
   if(!entries.length && !noTagMins) return '';
 
-  let html=`<div class="sec sec-first">今日のタグ別合計</div>`;
+  let html=`<div class="sec sec-first">今日のタグ別</div>`;
   entries.forEach(([id,m])=>{
     const tag=getTag(id); if(!tag) return;
     const pct=Math.round(m/totalMins*100);
@@ -12176,7 +12400,7 @@ function toggleSched(id){
   const open = _schedOpen[id];
   body.classList.toggle('open', open);
   btn.classList.toggle('open', open);
-  btn.querySelector('.sched-btn-lbl').textContent = open ? '予定を隠す' : '今後の予定を見る';
+  btn.querySelector('.sched-btn-lbl').textContent = open ? '閉じる' : '予定';
 }
 
 /* ── Card HTML ── */
@@ -12192,7 +12416,7 @@ function cHtml(u, compact){
 
   if(compact){
     // 2カラム表示では横幅が限られるため、ドットは省略し「n/8」の短い表記のみ表示する
-    const stepLbl = u.step<MAX_STEP ? `${u.step+1}/${MAX_STEP} · ${STEPS[u.step]}` : '全回完了';
+    const stepLbl = u.step<MAX_STEP ? `${u.step+1}/${MAX_STEP}` : '全回完了';
     return `<div class="cw${newCls}" id="w-${u.id}" data-id="${u.id}">
       <div class="card${over?' over':due?' due':''}" id="c-${u.id}">
         <div class="card-top">
@@ -12205,11 +12429,14 @@ function cHtml(u, compact){
         ${(u.tags&&u.tags.length)?`<div class="card-tags-row">${u.tags.map(tid=>tagHtml(tid)).join('')}</div>`:''}
         <div class="card-status-row">
           ${whenChip}
-          <span class="step-mini-lbl${u.step<MAX_STEP?' active':''}">${stepLbl}</span>
+          <div class="step-mini" aria-label="${stepLbl}" title="${stepLbl}">
+            <div class="step-mini-dots">${STEPS.map((_,i)=>`<span class="step-dot ${i<u.step?'done':i===u.step?'active':''}"></span>`).join('')}</div>
+            <span class="step-mini-lbl${u.step<MAX_STEP?' active':''}">${u.step<MAX_STEP?STEPS[u.step]:'全回完了'}</span>
+          </div>
         </div>
         ${snoozeNote}
         <div class="acts">
-          <button class="btn-ok" onclick="openStudyTimer('${u.id}')">${IC.timerSm} 完了にする</button>
+          <button class="btn-ok" onclick="openStudyTimer('${u.id}')">${IC.timerSm} 完了</button>
           <button class="btn-snooze" onclick="openSnooze('${u.id}')" aria-label="延期">${IC.moon}</button>
         </div>
       </div>
@@ -12241,7 +12468,7 @@ function cHtml(u, compact){
       </div>
       ${snoozeNote}
       <div class="acts">
-        <button class="btn-ok" onclick="openStudyTimer('${u.id}')">${IC.timerSm} 時間を記録して完了</button>
+        <button class="btn-ok" onclick="openStudyTimer('${u.id}')">${IC.timerSm} 完了</button>
         <button class="btn-snooze" onclick="openSnooze('${u.id}')">${IC.moon} 延期</button>
       </div>
     </div>
@@ -12282,13 +12509,13 @@ function cHtmlUpcoming(u){
         </div>
       </div>
       ${(u.tags&&u.tags.length)?`<div class="card-tags-row">${u.tags.map(tid=>tagHtml(tid)).join('')}</div>`:''}
-      <div class="card-when">${IC.calendar} ${fmtShort(u.nextDate)}<span style="color:var(--lbl3);font-size:12px;margin-left:2px">· ${d}日後</span></div>
+      <div class="card-when">${IC.calendar} ${fmtShort(u.nextDate)}<span style="color:var(--lbl3);font-size:12px;margin-left:2px">· ${d===0?'今日':d===1?'明日':d+'日後'}</span></div>
       ${snoozeNoteHtml(u.origDueDate, u.nextDate)}
       <div class="step-dots" style="margin-bottom:0">${dotsHtml}</div>
       <button class="sched-toggle${isOpen?' open':''}" id="sched-btn-${u.id}" onclick="toggleSched('${u.id}')">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        <span class="sched-btn-lbl">${isOpen?'予定を隠す':'今後の予定を見る'}</span>
-        <span style="color:var(--lbl3);font-weight:500">（残り${remainCount}回）</span>
+        <span class="sched-btn-lbl">${isOpen?'閉じる':'予定'}</span>
+        <span style="color:var(--lbl3);font-weight:500">残り${remainCount}回</span>
       </button>
       <div class="sched-body${isOpen?' open':''}" id="sched-body-${u.id}">
         <div class="sched-list">${schedRowsHtml}</div>
@@ -12338,6 +12565,7 @@ function switchTab(btn){
   });
 
   document.getElementById('nav-title').textContent=TABS[id];
+  _syncWorkBoardFab(); // 仕事モードのタグ別表示：今日タブだけ右下の＋を隠す
   if(id!=='today'){ // 今日タブ以外ではヘッダーの見出しを通常のタイトルに戻す
     const _slot=document.getElementById('nav-hero-slot'); if(_slot) _slot.innerHTML='';
     document.getElementById('nav-title').style.display='';
@@ -12648,6 +12876,7 @@ function setTodayLayout(mode){
    html に theme-p5 / theme-rm クラスを付け外しするだけで切り替わる。端末ごとの設定で、同期はしない。 */
 const THEME_KEY = 'fukushu-theme-v1';
 const THEMES = {
+  sf:     { label:'ソフト＆パープル', meta:'#F4F3F0', sw:['#5A44D0','#F4F3F0'] },
   default:{ label:'標準',             meta:'#F2F2F7', sw:['#2563EB','#F2F4F9'] },
   p5:     { label:'レッド＆ブラック', meta:'#131215', sw:['#B8343B','#131215'] },
   rm:     { label:'ホワイト＆ゴールド', meta:'#FFFFFF', sw:['#0B2A5B','#FFFFFF','#D4A62A'] },
@@ -12657,7 +12886,7 @@ function getTheme(){
   // 未設定の人はレッド＆ホワイトを既定にする。選んだ人はその選択を尊重する
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return (v==='default' || v==='p5' || v==='rm') ? v : 'mu';
+    return (v==='default' || v==='p5' || v==='rm' || v==='sf') ? v : 'mu';
   } catch { return 'mu'; }
 }
 function applyTheme(t){
@@ -12665,6 +12894,7 @@ function applyTheme(t){
   root.classList.toggle('theme-p5', t==='p5');
   root.classList.toggle('theme-rm', t==='rm');
   root.classList.toggle('theme-mu', t==='mu');
+  root.classList.toggle('theme-sf', t==='sf');
   const m=document.querySelector('meta[name="theme-color"]');
   if(m) m.setAttribute('content', (THEMES[t]||THEMES.default).meta);
 }
@@ -12769,6 +12999,7 @@ function checkBackupReminder(){
 }
 
 function backupBannerHtml(){
+  return ''; // 黄色いバックアップ欄は表示しない（v4.9で廃止）
   if(_backupBannerDays === null) return '';
   const days = _backupBannerDays;
   const daysText = days === Infinity
@@ -12778,7 +13009,7 @@ function backupBannerHtml(){
     onclick="if(!event.target.closest('.backup-reminder-close')){openBackupSheet();}">
     <div class="backup-reminder-icon" style="display:flex;align-items:center;justify-content:center">${IC.save}</div>
     <div class="backup-reminder-body">
-      <div class="backup-reminder-ttl">データのバックアップをしよう！</div>
+      <div class="backup-reminder-ttl">バックアップしよう</div>
       <div class="backup-reminder-sub">${daysText}。タップして${isWorkMode()?'データ':'復習記録'}を保存しましょう。</div>
     </div>
     <button class="backup-reminder-close" onclick="event.stopPropagation();dismissBackupReminder()" aria-label="閉じる" style="display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -13412,7 +13643,7 @@ function todoCardHtml(x, compact){
       ? `<div class="card-when-chip over">${IC.alert} ${Math.abs(diff(x.date))}日超過</div>`
       : `<div class="card-when-chip">${IC.calendar} 今日やること</div>`;
   }
-  const okLabel = compact ? '完了にする' : '時間を記録して完了';
+  const okLabel = '完了';
   const snoozeBtn = (x.longterm ? '' : (compact
     ? `<button class="btn-snooze" onclick="openTodoSnooze('${x.id}')" aria-label="延期">${IC.moon}</button>`
     : `<button class="btn-snooze" onclick="openTodoSnooze('${x.id}')">${IC.moon} 延期</button>`));
@@ -13432,7 +13663,7 @@ function todoCardHtml(x, compact){
       ${x.longterm ? '' : snoozeNoteHtml(x.origDueDate, x.date)}
       <div class="acts">
         ${isWorkMode()
-          ? `<button class="btn-ok" onclick="completeTodoQuick('${x.id}')">${IC.check} 完了にする</button>`
+          ? `<button class="btn-ok" onclick="completeTodoQuick('${x.id}')">${IC.check} 完了</button>`
           : `<button class="btn-ok" onclick="openStudyTimerForTodo('${x.id}')">${IC.timerSm} ${okLabel}</button>`}
         ${snoozeBtn}
       </div>
@@ -13558,7 +13789,7 @@ const GUIDE_SECTIONS = [
   { id:'today', icon:`<span style="display:flex;color:var(--blue-d)">${IC.calendar}</span>`, bg:'#EFF6FF', title:'「今日」タブの使い方', body:`
     <p>その日にやるべきタスク（復習・計画・ToDo）がすべて1つのリストにまとまって表示されます。</p>
     <ul>
-      <li>各カードの<b>「完了にする」</b>ボタンでその日の分を終わらせます。</li>
+      <li>各カードの<b>「完了」</b>ボタンでその日の分を終わらせます。</li>
       <li><span style="display:inline-flex;vertical-align:-3px;color:var(--lbl2)">${IC.moon}</span> <b>延期</b>ボタンで、明日・2日後・3日後・1週間後に先送りできます。</li>
       <li>タブアイコンの数字バッジは、今日やるべき残りのタスク数です。</li>
       <li>終わったタスクは下部の<b>「完了済み」</b>を開くと確認でき、間違えて完了にした場合は「↩ 戻す」で取り消せます。</li>
@@ -13589,7 +13820,7 @@ const GUIDE_SECTIONS = [
   { id:'study', icon:`<span style="display:flex;color:#059669">${IC.clock}</span>`, bg:'#ECFDF5', title:'「勉強時間」タブの使い方', body:`
     <p>勉強した時間を記録・振り返る画面です。</p>
     <ul>
-      <li>「新しく勉強したことを記録」から、タイマーで計測するか、あとから手入力で記録できます。</li>
+      <li>「記録する」ボタンから、タイマーで計測するか、あとから手入力で記録できます。</li>
       <li>週間グラフとタグ別の内訳で、何にどれだけ時間を使ったか確認できます。</li>
       <li>過去の記録は一覧から見返せ、修正・削除もできます。</li>
     </ul>
@@ -13875,8 +14106,8 @@ function renderSettings(){
       <div class="settings-row">
         <div class="settings-row-icon" style="background:#FFF4E9;color:#EA580C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
         <div class="settings-row-body">
-          <div class="settings-row-title">仕事モード</div>
-          <div class="settings-row-sub">復習・勉強時間の機能を隠し、ToDoと計画だけのシンプルな画面にします（この端末だけに適用。データは消えません）</div>
+          <div class="settings-row-title">仕事モード<button class="sr-info" onclick="event.stopPropagation();this.closest('.settings-row').classList.toggle('show-sub')" aria-label="仕事モードの説明"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
+          <div class="settings-row-sub sr-tip">復習・勉強時間の機能を隠し、ToDoと計画だけのシンプルな画面にします（この端末だけに適用。データは消えません）</div>
           ${urlLocked('work')?lockedNoteHtml():''}
         </div>
         <button class="settings-switch${isWorkMode()?' on':''}" role="switch" aria-checked="${isWorkMode()?'true':'false'}" aria-label="仕事モード" onclick="setWorkMode(${isWorkMode()?'false':'true'})"></button>
@@ -13885,7 +14116,6 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:#EEF2FF;color:var(--blue-d);font-weight:800;font-size:17px">あ</div>
         <div class="settings-row-body">
           <div class="settings-row-title">文字の大きさ</div>
-          <div class="settings-row-sub">画面全体を大きく表示します（この端末だけに適用）</div>
           ${urlLocked('text')?lockedNoteHtml():''}
         </div>
       </div>
@@ -13900,7 +14130,6 @@ function renderSettings(){
         </div>
         <div class="settings-row-body">
           <div class="settings-row-title">アプリアイコン</div>
-          <div class="settings-row-sub">画像をアップロードして設定（ホーム画面のアイコンにも使われます）</div>
         </div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--icon-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
@@ -13913,7 +14142,6 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:#FFF1F0;color:#C0392B">${IC.star}</div>
         <div class="settings-row-body">
           <div class="settings-row-title">カラーテーマ</div>
-          <div class="settings-row-sub">アプリ全体の配色を切り替えます。いつでも元に戻せます</div>
         </div>
       </div>
       <div class="theme-toggle" role="group" aria-label="カラーテーマ" style="border-bottom:.5px solid var(--sep)">${themeToggleHtml()}
@@ -13922,7 +14150,6 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:#EEF2FF;color:var(--blue-d)">${IC.spread}</div>
         <div class="settings-row-body">
           <div class="settings-row-title">今日タブのレイアウト</div>
-          <div class="settings-row-sub">1列・2列・タグ別から選べます</div>
           ${urlLocked('layout')?lockedNoteHtml():''}
         </div>
         <div class="layout-toggle" role="group" aria-label="今日タブのレイアウト">
@@ -13940,8 +14167,8 @@ function renderSettings(){
       <div class="settings-row">
         <div class="settings-row-icon" style="background:#F5F3FF;color:var(--plan-d)">${IC.tag}</div>
         <div class="settings-row-body">
-          <div class="settings-row-title">今日タブのタグ絞り込み</div>
-          <div class="settings-row-sub">${getTodayLayout()==='board'?'1列・2列表示のときに使えます（タグ別表示では不要です）':'予定タブと同じタグチップで、今日のタスクを絞り込めます'}</div>
+          <div class="settings-row-title">今日タブのタグ絞り込み<button class="sr-info" onclick="event.stopPropagation();this.closest('.settings-row').classList.toggle('show-sub')" aria-label="今日タブのタグ絞り込みの説明"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
+          <div class="settings-row-sub sr-tip">${getTodayLayout()==='board'?'1列・2列表示のときに使えます（タグ別表示では不要です）':'予定タブと同じタグチップで、今日のタスクを絞り込めます'}</div>
         </div>
         <button class="settings-switch${todayTagFilterEnabled()?' on':''}" role="switch" aria-checked="${todayTagFilterEnabled()?'true':'false'}" aria-label="今日タブのタグ絞り込み" onclick="setTodayTagFilterEnabled(${todayTagFilterEnabled()?'false':'true'})"></button>
       </div>
@@ -13952,8 +14179,8 @@ function renderSettings(){
       <div class="settings-row">
         <div class="settings-row-icon" style="background:#EEF2FF;color:var(--blue-d)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
         <div class="settings-row-body">
-          <div class="settings-row-title">PCでの表示</div>
-          <div class="settings-row-sub">${({wide:'左にメニュー、中央にカードを並べます',dense:'今日のタスクを横に並べ、スクロールせず一画面で見渡せます',phone:'PCでもスマホと同じ画面・カードの並べ方で表示します'})[getPcViewMode()]}（この端末だけに適用）</div>
+          <div class="settings-row-title">PCでの表示<button class="sr-info" onclick="event.stopPropagation();this.closest('.settings-row').classList.toggle('show-sub')" aria-label="PCでの表示の説明"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
+          <div class="settings-row-sub sr-tip">${({wide:'左にメニュー、中央にカードを並べます',dense:'今日のタスクを横に並べ、スクロールせず一画面で見渡せます',phone:'PCでもスマホと同じ画面・カードの並べ方で表示します'})[getPcViewMode()]}（この端末だけに適用）</div>
           ${pcViewLocked()?lockedNoteHtml():''}
         </div>
       </div>
@@ -13971,7 +14198,6 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:#EEF2FF;color:var(--blue-d)">${IC.book}</div>
         <div class="settings-row-body">
           <div class="settings-row-title">使い方ガイド</div>
-          <div class="settings-row-sub">各タブの機能をタップして解説を確認できます</div>
         </div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--icon-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
@@ -13983,7 +14209,6 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:#EFF6FF;color:var(--blue-d)">${IC.save}</div>
         <div class="settings-row-body">
           <div class="settings-row-title">データの保存・読み込み</div>
-          <div class="settings-row-sub">バックアップして記録を守ろう</div>
         </div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--icon-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
@@ -13991,7 +14216,6 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:#F5F3FF;color:var(--plan-d)">${IC.link}</div>
         <div class="settings-row-body">
           <div class="settings-row-title">他の端末とつなげる</div>
-          <div class="settings-row-sub">PCなどと自動で同期します</div>
         </div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--icon-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
@@ -13999,23 +14223,8 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:#F5F3FF;color:var(--plan-d)">${IC.tag}</div>
         <div class="settings-row-body">
           <div class="settings-row-title">タグを管理</div>
-          <div class="settings-row-sub">タグの追加・編集・削除</div>
         </div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--icon-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </div>
-      <div class="settings-row">
-        <div class="settings-row-icon" style="background:#FFFBEB;color:#B45309">${IC.clock}</div>
-        <div class="settings-row-body">
-          <div class="settings-row-title">バックアップ通知の間隔</div>
-          <div class="settings-row-sub">最後に保存してからの経過日数で知らせます</div>
-        </div>
-        <select class="settings-select" onchange="changeBackupRemindDays(this.value)">
-          <option value="0"${getBackupRemindDays()===0?' selected':''}>通知しない</option>
-          <option value="3"${getBackupRemindDays()===3?' selected':''}>3日ごと</option>
-          <option value="7"${getBackupRemindDays()===7?' selected':''}>7日ごと</option>
-          <option value="14"${getBackupRemindDays()===14?' selected':''}>14日ごと</option>
-          <option value="30"${getBackupRemindDays()===30?' selected':''}>30日ごと</option>
-        </select>
       </div>
     </div>
 
@@ -14024,8 +14233,8 @@ function renderSettings(){
       <div class="settings-row" onclick="openIntervalSettings()" style="cursor:pointer">
         <div class="settings-row-icon" style="background:#FEF3C7;color:#B45309">${IC.gear}</div>
         <div class="settings-row-body">
-          <div class="settings-row-title">復習間隔の詳細設定</div>
-          <div class="settings-row-sub">全体・タグごとに復習間隔を変更（既存の単元には影響しません）</div>
+          <div class="settings-row-title">復習間隔の詳細設定<button class="sr-info" onclick="event.stopPropagation();this.closest('.settings-row').classList.toggle('show-sub')" aria-label="復習間隔の詳細設定の説明"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg></button></div>
+          <div class="settings-row-sub sr-tip">全体・タグごとに復習間隔を変更（既存の単元には影響しません）</div>
         </div>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--icon-muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
@@ -14037,7 +14246,6 @@ function renderSettings(){
         <div class="settings-row-icon" style="background:var(--blue-bg);color:var(--blue-d)">${IC.book}</div>
         <div class="settings-row-body">
           <div class="settings-row-title">復習マネージャー</div>
-          <div class="settings-row-sub">エビングハウス忘却曲線に基づく<br>スマート復習スケジューラー</div>
         </div>
       </div>
       <div class="settings-row">
@@ -14444,7 +14652,7 @@ function _pcColScroll(el){
   render();
   renderSettings();
   _reopenActiveStudySheet(); // 計測中だった記録シートも自動で開き直し、経過時間を引き継ぐ
-  setTimeout(checkBackupReminder, 800); // slight delay so UI is settled
+  // バックアップを促す黄色い欄は廃止（v4.9）。データの保存は設定の「データの保存・読み込み」から行う
   setTimeout(checkExpiredPlans, 900); // 起動時に実施期間が終了した計画がないかチェック
   if(window.__STORAGE_EPHEMERAL){
     setTimeout(()=>toast(IC.alert, 'この画面ではデータを保存できません。「設定 → 他の端末とつなげる」で同期してください'), 1200);
@@ -15879,7 +16087,7 @@ const OB_STEPS = [
     arrowDir: 'up',
     emoji: `${IC.calendarLg}`,
     title: '「今日」タブ',
-    body: '今日復習すべき単元が表示されます。<br>カードの <strong>「完了にする」</strong> を押すと次の復習日が自動でセットされます。',
+    body: '今日復習すべき単元が表示されます。<br>カードの <strong>「完了」</strong> を押すと次の復習日が自動でセットされます。',
     next: '次へ',
     skip: 'スキップ',
   },
@@ -15890,7 +16098,7 @@ const OB_STEPS = [
     arrowDir: 'up',
     emoji: `${IC.calendarLg}`,
     title: '「予定」タブ',
-    body: '今後の復習スケジュールをカレンダーで確認できます。<br>新しい単元は「新しい復習を設定する」ボタンから追加できます。',
+    body: '今後の復習スケジュールをカレンダーで確認できます。<br>新しい単元は「単元を追加」ボタンから追加できます。',
     next: '次へ',
     skip: 'スキップ',
   },
