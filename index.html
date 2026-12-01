@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#F2F2F7">
+<meta name="theme-color" content="#F4F3F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4122,7 +4122,9 @@ html.theme-sf .edit-modal-inp{border-radius:14px}
 html.theme-sf .theme-opt{border-radius:16px}
 html.theme-sf .theme-opt.on{border-color:var(--blue)}
 
-/* ══ ここからスマホ縦画面だけ（PCのサイドバー表示・スマホ横画面のレールでは変えない） ══ */
+/* ══ レイアウト共通の見た目（スマホ・PC・横画面すべて）。
+   ただし「スマホ縦画面だけ」と書いたもの（浮いたタブバー・追加ボタンの位置・余白）は
+   PCのサイドバー表示・スマホ横画面のレールでは変えない ══ */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout){
   --tab-h:54px; /* 浮いたタブバーぶん、トースト・追加ボタンなどを上に逃がす（下端余白と合わせてバーの上端あたり） */
   /* 浮いたタブバーの下端の高さ。ホーム画面アプリで画面の下端がすでにホームバーの上で切れている端末では、JSが小さい値に上書きする */
@@ -4130,25 +4132,25 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout){
 }
 
 /* ナビバー：背景と一体化させ、境目の線や影をなくす。タイトルは大きく太く */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .navbar{
+html.theme-sf .navbar{
   background:var(--bg);border-bottom:none;box-shadow:none;
   -webkit-backdrop-filter:none;backdrop-filter:none;
 }
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-inner{padding:16px 20px 10px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-title{
+html.theme-sf .nav-title{
   font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif;
   font-size:25px;font-weight:800;color:var(--lbl);letter-spacing:-.2px;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) #nav-icon{
+html.theme-sf #nav-icon{
   border:none !important;border-radius:13px !important;background:var(--card) !important;color:var(--blue) !important;
   box-shadow:var(--shadow-sm);
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-actions button[aria-label="ToDoを追加"],
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-actions .nav-tag-btn{
+html.theme-sf .nav-actions button[aria-label="ToDoを追加"],
+html.theme-sf .nav-actions .nav-tag-btn{
   background:var(--card) !important;border:none !important;color:var(--blue) !important;
   padding:8px 13px 8px 10px !important;box-shadow:var(--shadow-sm);
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-date{font-weight:600}
+html.theme-sf .nav-date{font-weight:600}
 
 /* 本文：左右の余白を少し広げ、下は浮いたタブバーにかからないぶん空ける */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .panel{
@@ -4156,44 +4158,44 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .panel{
 }
 
 /* セクション見出し：大文字の英字風ではなく、灰色の太字の小見出しに */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .sec{
+html.theme-sf .sec{
   font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:none;
   color:var(--lbl2);padding:0 6px;margin:24px 0 10px;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .sec.sec-first{margin-top:6px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .today-grid .sec{margin:20px 4px 4px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .today-grid .sec.sec-first{margin-top:4px}
+html.theme-sf .sec.sec-first{margin-top:6px}
+html.theme-sf .today-grid .sec{margin:20px 4px 4px}
+html.theme-sf .today-grid .sec.sec-first{margin-top:4px}
 
 /* ヒーロー：角を大きく、ゆったり */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .hero,
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .achiev-hero,
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-hero{
+html.theme-sf .hero,
+html.theme-sf .achiev-hero,
+html.theme-sf .settings-hero{
   border-radius:26px;padding:22px 22px;margin-bottom:16px;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .hero-msg{font-size:19px;font-weight:800;letter-spacing:.1px}
+html.theme-sf .hero-msg{font-size:19px;font-weight:800;letter-spacing:.1px}
 
 /* カード：内側の余白を広げる */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .cw{margin-bottom:12px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card{padding:16px 18px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .today-grid .card{padding:14px 14px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-section{margin-bottom:14px}
+html.theme-sf .cw{margin-bottom:12px}
+html.theme-sf .card{padding:16px 18px}
+html.theme-sf .today-grid .card{padding:14px 14px}
+html.theme-sf .settings-section{margin-bottom:14px}
 
 /* 設定の行：高さを取り、区切り線は左を空けたインセット線に */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row{
+html.theme-sf .settings-row{
   padding:17px 20px;min-height:62px;border-bottom:none;position:relative;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row:not(:last-child)::after{
+html.theme-sf .settings-row:not(:last-child)::after{
   content:'';position:absolute;left:20px;right:0;bottom:0;height:1px;background:var(--sep);pointer-events:none;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row-icon{
+html.theme-sf .settings-row-icon{
   border-radius:12px;background:var(--blue-bg) !important;color:var(--blue) !important;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .settings-row-title{font-size:16px}
+html.theme-sf .settings-row-title{font-size:16px}
 
 /* 主要ボタン：少し大きく丸く */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .btn-ok,
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .btn-start{border-radius:14px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .sheet-ok{border-radius:16px}
+html.theme-sf .btn-ok,
+html.theme-sf .btn-start{border-radius:14px}
+html.theme-sf .sheet-ok{border-radius:16px}
 
 /* 追加ボタン：浮いたタブバーの上に置く */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .float-fab{
@@ -4201,14 +4203,14 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .float-fab
 }
 
 /* 状態を表す左端の色線：大きな角丸に沿って曲がらないよう、内側の短い縦バーに置き換える */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.todo,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.over,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.due,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.fwd,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.plan{border-left:var(--card-bd)}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.todo::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.over::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.due::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.fwd::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.plan::after{
+html.theme-sf .card.todo,html.theme-sf .card.over,html.theme-sf .card.due,html.theme-sf .card.fwd,html.theme-sf .card.plan{border-left:var(--card-bd)}
+html.theme-sf .card.todo::after,html.theme-sf .card.over::after,html.theme-sf .card.due::after,html.theme-sf .card.fwd::after,html.theme-sf .card.plan::after{
   content:'';position:absolute;left:0;top:20px;width:4px;height:26px;border-radius:0 4px 4px 0;pointer-events:none;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.todo::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.fwd::after{background:#F59E0B}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.over::after{background:var(--red)}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.due::after,html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .card.plan::after{background:var(--blue)}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tagf-wrap{padding-top:12px}
+html.theme-sf .card.todo::after,html.theme-sf .card.fwd::after{background:#F59E0B}
+html.theme-sf .card.over::after{background:var(--red)}
+html.theme-sf .card.due::after,html.theme-sf .card.plan::after{background:var(--blue)}
+html.theme-sf .tagf-wrap{padding-top:12px}
 
 /* タブバー：画面下から少し浮いた白いピル。選択中のタブは淡い紫のピルで囲む */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-bar{
@@ -4258,21 +4260,47 @@ html.work-mode.wm-board-today .float-fab{display:none !important}
 /* ── 見出し（左上のタイトル）の造形 ──
    件数カードを廃止して上部が寂しくならないよう、タイトル自体に表情をつける：
    深い紫のグラデーション文字＋その下に蛍光ペンのような淡い紫の帯。 */
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-title{
+html.theme-sf .nav-title{
   position:relative;display:inline-block;white-space:nowrap;
   font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1.15;padding:0 3px;
   background:linear-gradient(115deg,#1D1B24 0%,#2E2380 45%,#5A44D0 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-title::after{
+html.theme-sf .nav-title::after{
   content:'';position:absolute;left:0;right:-2px;bottom:1px;height:10px;border-radius:6px;z-index:-1;
   background:linear-gradient(90deg,rgba(124,99,236,.30),rgba(124,99,236,.10) 85%,rgba(124,99,236,0));
 }
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-date{white-space:nowrap;font-size:12.5px}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-actions{gap:8px !important;flex-shrink:0}
+html.theme-sf .nav-date{white-space:nowrap;font-size:12.5px}
+html.theme-sf .nav-actions{gap:8px !important;flex-shrink:0}
 
 /* iPhoneホーム画面アプリ：下端の色合わせ用の帯は、浮いたタブバーや中身に重ならないよう細くする */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) #ios-edge-bottom{height:1px}
+
+/* ══ ソフト＆パープル：PC（サイドバー表示）とスマホ横画面（左のレール） ══ */
+html.theme-sf.is-desktop-layout body{box-shadow:0 30px 70px -34px rgba(35,30,60,.28),0 0 0 1px rgba(35,30,60,.05)}
+html.theme-sf.is-desktop-layout .tab-bar{
+  background:var(--card);border-right:none;
+  box-shadow:1px 0 0 rgba(35,30,60,.05),8px 0 30px -18px rgba(35,30,60,.18);
+  -webkit-backdrop-filter:none;backdrop-filter:none;padding-top:24px;
+}
+html.theme-sf.is-desktop-layout .sidebar-brand{border-bottom-color:var(--sep)}
+html.theme-sf.is-desktop-layout .sidebar-brand-icon{background:var(--sf-grad) !important;color:#fff !important;border:none !important;border-radius:12px;box-shadow:0 6px 14px -6px rgba(90,68,208,.6)}
+html.theme-sf.is-desktop-layout .sidebar-brand-name{color:var(--lbl);font-weight:900;letter-spacing:-.2px}
+html.theme-sf.is-desktop-layout .tab-btn{border-radius:14px;min-height:48px}
+html.theme-sf.is-desktop-layout .tab-btn::before{border-radius:14px;background:var(--blue-bg)}
+html.theme-sf.is-desktop-layout .tab-btn.on{color:var(--blue)}
+html.theme-sf.is-desktop-layout .nav-inner{padding:22px 28px 12px}
+html.theme-sf.is-desktop-layout .nav-title{font-size:28px}
+html.theme-sf.is-desktop-layout .nav-actions button[aria-label="ToDoを追加"],
+html.theme-sf.is-desktop-layout .nav-actions .nav-tag-btn{background:var(--card) !important;border:none !important;color:var(--blue) !important;padding:8px 14px 8px 11px !important;box-shadow:var(--shadow-sm)}
+html.theme-sf.is-desktop-layout #nav-icon{border:none !important;border-radius:13px !important;background:var(--card) !important;color:var(--blue) !important;box-shadow:var(--shadow-sm)}
+html.theme-sf.is-desktop-layout .tab-btn:not(.on):hover{background:rgba(90,68,208,.05)}
+/* スマホ横画面：左のレールも白く、見出しは少し控えめの大きさに */
+html.theme-sf.is-landscape-phone-layout .tab-bar{background:var(--card);border-right:none;box-shadow:6px 0 24px -16px rgba(35,30,60,.2)}
+html.theme-sf.is-landscape-phone-layout .tab-btn::before{background:var(--blue-bg)}
+html.theme-sf.is-landscape-phone-layout .tab-btn.on{color:var(--blue)}
+html.theme-sf.is-landscape-phone-layout .nav-title{font-size:20px}
+html.theme-sf.is-landscape-phone-layout #nav-icon{border:none !important;border-radius:11px !important;background:var(--card) !important;box-shadow:var(--shadow-sm)}
 </style>
 <script>
 /* ══ 埋め込み（Notion等のiframe）互換レイヤー ══════════════════
@@ -4403,12 +4431,12 @@ try{
   /* v4.9（2026-12）：一度だけ、全員をソフト＆パープルに切り替える（以後は各自の選択を尊重） */
   if(!localStorage.getItem('fukushu-theme-reset-sf-1')){ localStorage.setItem('fukushu-theme-v1','sf'); localStorage.setItem('fukushu-theme-reset-sf-1','1'); }
 }catch(_){}
-try{ var _t=localStorage.getItem('fukushu-theme-v1'); /* 未設定ならレッド＆ホワイトを既定にする */
+try{ var _t=null; try{ _t=localStorage.getItem('fukushu-theme-v1'); }catch(_){} /* 未設定（や保存できない環境）は「標準」＝ソフト＆パープル */
   var _tm=document.querySelector('meta[name="theme-color"]');
-  if(_t==='sf'){ document.documentElement.classList.add('theme-sf'); _tm.setAttribute('content','#F4F3F0'); }
-  else if(_t==='rm'){ document.documentElement.classList.add('theme-rm'); _tm.setAttribute('content','#FFFFFF'); }
+  if(_t==='rm'){ document.documentElement.classList.add('theme-rm'); _tm.setAttribute('content','#FFFFFF'); }
   else if(_t==='p5'){ document.documentElement.classList.add('theme-p5'); _tm.setAttribute('content','#131215'); }
-  else if(_t!=='default'){ document.documentElement.classList.add('theme-mu'); _tm.setAttribute('content','#FFFFFF'); } }catch(_){}
+  else if(_t==='mu'){ document.documentElement.classList.add('theme-mu'); _tm.setAttribute('content','#FFFFFF'); }
+  else if(_t!=='default'){ document.documentElement.classList.add('theme-sf'); _tm.setAttribute('content','#F4F3F0'); } }catch(_){}
 /* Notionなどに埋め込まれて表示されているか（?embed=1 / ?embed=0 で強制も可） */
 try{ var _eq=new URLSearchParams(location.search).get('embed'), _em=false;
   if(_eq==='1') _em=true; else if(_eq==='0') _em=false;
@@ -4674,7 +4702,7 @@ try{ var _pc=null, _q=new URLSearchParams(location.search).get('pc');
    B5 fix: define proper large/small variants, no string.replace() hacks
 ══════════════════════════════════════════ */
 /* ══ App version ════════════════════════ */
-const APP_VERSION = 'v4.9.2';
+const APP_VERSION = 'v4.10.0';
 const APP_BUILD   = '2026-12-01';
 
 const IC = {
@@ -12918,18 +12946,18 @@ function setTodayLayout(mode){
    html に theme-p5 / theme-rm クラスを付け外しするだけで切り替わる。端末ごとの設定で、同期はしない。 */
 const THEME_KEY = 'fukushu-theme-v1';
 const THEMES = {
-  sf:     { label:'ソフト＆パープル', meta:'#F4F3F0', sw:['#5A44D0','#F4F3F0'] },
-  default:{ label:'標準',             meta:'#F2F2F7', sw:['#2563EB','#F2F4F9'] },
+  sf:     { label:'標準',             meta:'#F4F3F0', sw:['#5A44D0','#F4F3F0'] },
+  default:{ label:'ブルー',           meta:'#F2F2F7', sw:['#2563EB','#F2F4F9'] },
   p5:     { label:'レッド＆ブラック', meta:'#131215', sw:['#B8343B','#131215'] },
   rm:     { label:'ホワイト＆ゴールド', meta:'#FFFFFF', sw:['#0B2A5B','#FFFFFF','#D4A62A'] },
   mu:     { label:'レッド＆ホワイト', meta:'#FFFFFF', sw:['#C4161C','#FFFFFF','#D4A73A'] },
 };
 function getTheme(){
-  // 未設定の人はレッド＆ホワイトを既定にする。選んだ人はその選択を尊重する
+  // 未設定の人は「標準」（ソフト＆パープル）にする。選んだ人はその選択を尊重する
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return (v==='default' || v==='p5' || v==='rm' || v==='sf') ? v : 'mu';
-  } catch { return 'mu'; }
+    return (v==='default' || v==='p5' || v==='rm' || v==='mu') ? v : 'sf';
+  } catch { return 'sf'; }
 }
 function applyTheme(t){
   const root=document.documentElement;
