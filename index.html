@@ -4125,6 +4125,8 @@ html.theme-sf .theme-opt.on{border-color:var(--blue)}
 /* ══ ここからスマホ縦画面だけ（PCのサイドバー表示・スマホ横画面のレールでは変えない） ══ */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout){
   --tab-h:54px; /* 浮いたタブバーぶん、トースト・追加ボタンなどを上に逃がす（下端余白と合わせてバーの上端あたり） */
+  /* 浮いたタブバーの下端の高さ。ホーム画面アプリで画面の下端がすでにホームバーの上で切れている端末では、JSが小さい値に上書きする */
+  --float-bottom:max(8px, calc(var(--safe-bottom) - 20px));
 }
 
 /* ナビバー：背景と一体化させ、境目の線や影をなくす。タイトルは大きく太く */
@@ -4195,7 +4197,7 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .sheet-ok{
 
 /* 追加ボタン：浮いたタブバーの上に置く */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .float-fab{
-  right:calc(22px + var(--safe-right));bottom:calc(max(10px, calc(var(--safe-bottom) - 13px)) + 66px + 16px); /* タブバーの上端＋16px */
+  right:calc(22px + var(--safe-right));bottom:calc(var(--float-bottom) + 66px + 16px); /* タブバーの上端＋16px */
 }
 
 /* 状態を表す左端の色線：大きな角丸に沿って曲がらないよう、内側の短い縦バーに置き換える */
@@ -4212,7 +4214,7 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tagf-wrap
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-bar{
   position:absolute;left:calc(14px + var(--safe-left));right:calc(14px + var(--safe-right));
   /* iPhoneの下端の余白（ホームバーの帯）に少しかかる位置まで下げ、下の空きを詰める */
-  bottom:max(10px, calc(var(--safe-bottom) - 13px));
+  bottom:var(--float-bottom);
   height:66px;padding:6px;gap:2px;
   background:rgba(255,255,255,.96);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
@@ -4255,9 +4257,7 @@ html.work-mode.wm-board-today .float-fab{display:none !important}
 
 /* ── 見出し（左上のタイトル）の造形 ──
    件数カードを廃止して上部が寂しくならないよう、タイトル自体に表情をつける：
-   深い紫のグラデーション文字＋その下に蛍光ペンのような淡い紫の帯。
-   今日タブでは横に残り件数の丸バッジを添える */
-.nav-count{display:none}
+   深い紫のグラデーション文字＋その下に蛍光ペンのような淡い紫の帯。 */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-title{
   position:relative;display:inline-block;white-space:nowrap;
   font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1.15;padding:0 3px;
@@ -4267,12 +4267,6 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-title
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-title::after{
   content:'';position:absolute;left:0;right:-2px;bottom:1px;height:10px;border-radius:6px;z-index:-1;
   background:linear-gradient(90deg,rgba(124,99,236,.30),rgba(124,99,236,.10) 85%,rgba(124,99,236,0));
-}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout).nav-on-today .nav-count:not(.h){
-  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
-  min-width:21px;height:21px;padding:0 6px;margin:-20px 0 0 -9px;border-radius:11px;position:relative;
-  background:var(--sf-grad);color:#fff;font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:800;
-  box-shadow:0 0 0 2.5px var(--bg),0 4px 10px -4px rgba(90,68,208,.6);
 }
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-date{white-space:nowrap;font-size:12.5px}
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .nav-actions{gap:8px !important;flex-shrink:0}
@@ -4465,7 +4459,6 @@ try{ var _pc=null, _q=new URLSearchParams(location.search).get('pc');
             <div id="nav-icon" style="width:38px;height:38px;border-radius:50%;overflow:hidden;background:var(--blue-bg);border:2px solid var(--blue-bd);display:flex;align-items:center;justify-content:center;color:var(--blue-d);transition:opacity .15s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
           </div>
           <div class="nav-title" id="nav-title">今日のタスク</div>
-          <span class="nav-count h" id="nav-count" aria-hidden="true"></span>
           <div class="nav-hero-slot" id="nav-hero-slot"></div>
         </div>
         <div class="nav-actions" style="display:flex;align-items:center;gap:10px">
@@ -4681,7 +4674,7 @@ try{ var _pc=null, _q=new URLSearchParams(location.search).get('pc');
    B5 fix: define proper large/small variants, no string.replace() hacks
 ══════════════════════════════════════════ */
 /* ══ App version ════════════════════════ */
-const APP_VERSION = 'v4.9.1';
+const APP_VERSION = 'v4.9.2';
 const APP_BUILD   = '2026-12-01';
 
 const IC = {
@@ -8860,9 +8853,6 @@ function render(){
     + TODOS.filter(x=>!x.done && !x.longterm && x.date && x.date<=t).length;
   if(totalBadge>0){ tb.textContent=totalBadge; tb.classList.remove('h'); }
   else tb.classList.add('h');
-  // 見出し「今日のタスク」の横にも同じ件数を小さな丸で添える（スマホ・ソフト＆パープルのときだけ見える）
-  const nc=document.getElementById('nav-count');
-  if(nc){ nc.textContent=totalBadge>99?'99+':totalBadge; nc.classList.toggle('h', !(totalBadge>0)); }
 
   // パフォーマンス対策: これまでは今日/予定/計画/勉強の4タブすべてを毎回のrender()で
   // 組み立て直していたため、ちょっとした操作（タスク完了・延期・追加など）のたびに
@@ -9156,6 +9146,26 @@ function rToday(list, hasActive, allDone){
 
 /* PC向け表示：今日タブの見出しカード（「今日の計画タスクがあります」など）を
    ヘッダーのアイコン・タイトルの位置へ移し、タスク一覧に使える高さを増やす */
+/* 浮いたタブバーの位置合わせ（iPhoneのホーム画面アプリ）
+   端末によっては、アプリの表示領域が画面の下端まで届かず、ホームバーの上で切れている。
+   その場合は下端の余白（safe-area）がアプリ内で余分な空きになるので、タブバーを下端近くまで下げる。 */
+(function(){
+  var root=document.documentElement;
+  function fit(){
+    try{
+      var pwa = navigator.standalone===true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+      var portrait = window.innerHeight > window.innerWidth;
+      var short = pwa && portrait && (screen.height - window.innerHeight) >= 30;
+      if(short) root.style.setProperty('--float-bottom','8px');
+      else root.style.removeProperty('--float-bottom');
+    }catch(_){}
+  }
+  fit();
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',function(){ setTimeout(fit,300); });
+  window.addEventListener('pageshow',fit);
+})();
+
 /* 仕事モード：右上の「＋タグ」。タグ管理を開いて、新しいタグ名の入力欄にすぐ打てるようにする */
 function openTagAdd(){
   openTagMgr();
@@ -9167,7 +9177,6 @@ function _syncWorkBoardFab(){
     const onToday = (document.querySelector('.tab-btn.on')?.dataset?.tab||'today')==='today';
     const on = isWorkMode() && getTodayLayout()==='board' && onToday && !_todayPeek;
     document.documentElement.classList.toggle('wm-board-today', on);
-    document.documentElement.classList.toggle('nav-on-today', onToday && !_todayPeek);
   }catch(_){}
 }
 
