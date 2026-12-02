@@ -412,16 +412,12 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 }
 .today-grid .cw{margin-bottom:0}
 /* 「今日が期限」等の見出しは2カラムをまたいで表示 */
-/* v4.11：カードは正方形をやめて中身に合わせた高さにする（縦に間延びしないように）。
-   同じ行に並ぶ2枚は、高い方に高さを揃える */
 .today-grid .sec{grid-column:1/-1;margin:14px 2px 2px}
 .today-grid .sec.sec-first{margin-top:2px}
 
-/* カード本体は中身に合わせた高さ（以前は正方形に固定していた）。
-   低くなりすぎないよう最低限の高さだけ確保し、同じ行の2枚は高さを揃える */
-.today-grid{align-items:stretch}
-.today-grid .sec{align-self:end}
-.today-grid .cw{aspect-ratio:auto}
+/* カード本体を正方形に揃える。行ごとにバラバラの高さにならないよう、
+   縦横比を固定して常に同じ大きさの正方形として並べる */
+.today-grid .cw{aspect-ratio:1/1}
 /* PCなど広い画面（PC向け表示オフ）では、2列のまま正方形を巨大化させず、
    スマホと同じくらいの大きさのカードを横に何枚も並べる */
 html.is-desktop-layout:not(.pc-dense) .today-grid{grid-template-columns:repeat(auto-fill,minmax(calc(180px * var(--ui-zoom,1)),1fr))}
@@ -430,8 +426,7 @@ html.is-desktop-layout:not(.pc-dense) .today-grid{grid-template-columns:repeat(a
   border-radius:14px;
   display:flex;flex-direction:column;
   height:100%;
-  min-height:calc(118px * var(--ui-zoom,1));
-  aspect-ratio:auto;
+  aspect-ratio:1/1;
   overflow:hidden;
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 3px 10px rgba(0,0,0,.05);
   transition:box-shadow .15s ease;
@@ -467,7 +462,7 @@ html.is-desktop-layout:not(.pc-dense) .today-grid{grid-template-columns:repeat(a
 /* アクション行: 「完了」ボタンを主役に、延期はアイコンのみの正方形に圧縮して
    横幅が半分になっても2つのボタンが窮屈にならないようにする */
 .today-grid .acts{
-  margin-top:auto;padding-top:10px;gap:6px;
+  margin-top:auto;padding-top:4px;gap:6px;
 }
 .today-grid .btn-ok,.today-grid .btn-plan-ok{
   min-height:38px;padding:8px 4px;font-size:11.5px;border-radius:10px;gap:4px;
@@ -4188,6 +4183,16 @@ html.theme-sf .hero-msg{font-size:19px;font-weight:800;letter-spacing:.1px}
 
 /* カード：内側の余白を広げる */
 html.theme-sf .cw{margin-bottom:12px}
+/* 今日タブの並び：カードの間隔は縦横とも同じ12px（カード下の余白は足さない） */
+html.theme-sf .today-grid{gap:12px}
+html.theme-sf .today-grid .cw{margin-bottom:0}
+/* 基本は正方形。ただし中身（2行の名前＋タグ＋超過＋進み具合）が収まらないときだけ縦に伸ばし、
+   「完了」ボタンが切れないようにする。同じ行のもう1枚も同じ高さに揃える */
+.today-grid{align-items:stretch}
+.today-grid .sec{align-self:end}
+.today-grid .cw{aspect-ratio:auto;display:grid}
+.today-grid .cw::before{content:'';grid-area:1/1;padding-bottom:88%;pointer-events:none} /* ほんの少し横長（縦＝横の88%）を最低限の高さに */
+.today-grid .cw > .card{grid-area:1/1;aspect-ratio:auto;height:auto;min-height:0}
 html.theme-sf .card{padding:16px 18px}
 html.theme-sf .today-grid .card{padding:14px 14px}
 html.theme-sf .settings-section{margin-bottom:14px}
@@ -4778,7 +4783,7 @@ try{ var _pc=null, _q=new URLSearchParams(location.search).get('pc');
    B5 fix: define proper large/small variants, no string.replace() hacks
 ══════════════════════════════════════════ */
 /* ══ App version ════════════════════════ */
-const APP_VERSION = 'v4.11.0';
+const APP_VERSION = 'v4.11.2';
 const APP_BUILD   = '2026-12-01';
 
 const IC = {
@@ -12577,7 +12582,6 @@ function cHtml(u, compact){
           ${whenChip}
           <div class="step-mini" aria-label="${stepLbl}" title="${stepLbl}">
             <div class="step-mini-dots">${STEPS.map((_,i)=>`<span class="step-dot ${i<u.step?'done':i===u.step?'active':''}"></span>`).join('')}</div>
-            <span class="step-mini-lbl${u.step<MAX_STEP?' active':''}">${u.step<MAX_STEP?STEPS[u.step]:'全回完了'}</span>
           </div>
         </div>
         ${snoozeNote}
@@ -12607,9 +12611,8 @@ function cHtml(u, compact){
       ${(u.tags&&u.tags.length)?`<div class="card-tags-row">${u.tags.map(tid=>tagHtml(tid)).join('')}</div>`:''}
       <div class="card-status-row">
         ${whenChip}
-        <div class="step-mini">
+        <div class="step-mini" aria-label="${stepLbl}" title="${stepLbl}">
           <div class="step-mini-dots">${dotsHtml}</div>
-          <span class="step-mini-lbl${u.step<MAX_STEP?' active':''}">${stepLbl}</span>
         </div>
       </div>
       ${snoozeNote}
@@ -12628,7 +12631,7 @@ function cHtmlUpcoming(u){
   const dotsHtml = STEPS.map((_,i)=>{
     const cls = i < u.step ? 'done' : i === u.step ? 'active' : '';
     return `<span class="step-dot ${cls}"></span>`;
-  }).join('') + `<span class="step-dot-lbl${u.step<MAX_STEP?' active':''}">${u.step<MAX_STEP?STEPS[u.step]:'完了'}</span>`;
+  }).join(''); // 「n回目」の文字は出さない（ドットだけで進み具合を表す）
 
   // Build future schedule rows
   const sched = futureSchedule(u);
@@ -12655,7 +12658,7 @@ function cHtmlUpcoming(u){
         </div>
       </div>
       ${(u.tags&&u.tags.length)?`<div class="card-tags-row">${u.tags.map(tid=>tagHtml(tid)).join('')}</div>`:''}
-      <div class="card-when">${IC.calendar} ${fmtShort(u.nextDate)}<span style="color:var(--lbl3);font-size:12px;margin-left:2px">· ${d===0?'今日':d===1?'明日':d+'日後'}</span></div>
+      <div class="card-when">${IC.calendar} ${fmtShort(u.nextDate)}<span style="color:var(--lbl3);font-size:12px;margin-left:2px">· ${d<0?(-d)+'日超過':d===0?'今日':d===1?'明日':d+'日後'}</span></div>
       ${snoozeNoteHtml(u.origDueDate, u.nextDate)}
       <div class="step-dots" style="margin-bottom:0">${dotsHtml}</div>
       <button class="sched-toggle${isOpen?' open':''}" id="sched-btn-${u.id}" onclick="toggleSched('${u.id}')">
