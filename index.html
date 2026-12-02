@@ -412,12 +412,16 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 }
 .today-grid .cw{margin-bottom:0}
 /* 「今日が期限」等の見出しは2カラムをまたいで表示 */
+/* v4.11：カードは正方形をやめて中身に合わせた高さにする（縦に間延びしないように）。
+   同じ行に並ぶ2枚は、高い方に高さを揃える */
 .today-grid .sec{grid-column:1/-1;margin:14px 2px 2px}
 .today-grid .sec.sec-first{margin-top:2px}
 
-/* カード本体を正方形に揃える。行ごとにバラバラの高さにならないよう、
-   縦横比を固定して常に同じ大きさの正方形として並べる */
-.today-grid .cw{aspect-ratio:1/1}
+/* カード本体は中身に合わせた高さ（以前は正方形に固定していた）。
+   低くなりすぎないよう最低限の高さだけ確保し、同じ行の2枚は高さを揃える */
+.today-grid{align-items:stretch}
+.today-grid .sec{align-self:end}
+.today-grid .cw{aspect-ratio:auto}
 /* PCなど広い画面（PC向け表示オフ）では、2列のまま正方形を巨大化させず、
    スマホと同じくらいの大きさのカードを横に何枚も並べる */
 html.is-desktop-layout:not(.pc-dense) .today-grid{grid-template-columns:repeat(auto-fill,minmax(calc(180px * var(--ui-zoom,1)),1fr))}
@@ -426,7 +430,8 @@ html.is-desktop-layout:not(.pc-dense) .today-grid{grid-template-columns:repeat(a
   border-radius:14px;
   display:flex;flex-direction:column;
   height:100%;
-  aspect-ratio:1/1;
+  min-height:calc(118px * var(--ui-zoom,1));
+  aspect-ratio:auto;
   overflow:hidden;
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 3px 10px rgba(0,0,0,.05);
   transition:box-shadow .15s ease;
@@ -462,7 +467,7 @@ html.is-desktop-layout:not(.pc-dense) .today-grid{grid-template-columns:repeat(a
 /* アクション行: 「完了」ボタンを主役に、延期はアイコンのみの正方形に圧縮して
    横幅が半分になっても2つのボタンが窮屈にならないようにする */
 .today-grid .acts{
-  margin-top:auto;padding-top:4px;gap:6px;
+  margin-top:auto;padding-top:10px;gap:6px;
 }
 .today-grid .btn-ok,.today-grid .btn-plan-ok{
   min-height:38px;padding:8px 4px;font-size:11.5px;border-radius:10px;gap:4px;
@@ -4049,9 +4054,9 @@ html.is-pwa .navbar,html.is-pwa .tab-bar{-webkit-backdrop-filter:none !important
    ══════════════════════════════════════════════════════════════ */
 html.theme-sf{
   --bg:#F4F3F0; --card:#FFFFFF;
-  --blue:#5A44D0; --blue-d:#4A36B8; --blue-bg:#EEEBFB; --blue-bd:rgba(90,68,208,.16);
+  --blue:#5A44D0; --blue-d:#4A36B8; --blue-bg:#EEEBFB; --blue-bd:rgba(var(--acc-rgb),.16);
   --red:#E5484D;
-  --plan:#5A44D0; --plan-d:#4A36B8; --plan-bg:#EEEBFB; --plan-bd:rgba(90,68,208,.16);
+  --plan:var(--blue); --plan-d:var(--blue-d); --plan-bg:var(--blue-bg); --plan-bd:rgba(var(--acc-rgb),.16);
   --lbl:#1D1B24; --lbl2:rgba(45,40,60,.56); --lbl3:rgba(45,40,60,.36); --icon-muted:rgba(45,40,60,.5);
   --sep:rgba(45,40,60,.075); --fill:rgba(45,40,60,.05);
   --shadow:0 1px 2px rgba(35,30,60,.03),0 10px 28px -12px rgba(35,30,60,.13);
@@ -4060,12 +4065,19 @@ html.theme-sf{
   --card-bd:1px solid rgba(35,30,60,.025);
   --r:22px;
   --sf-grad:linear-gradient(135deg,#3A2A9C 0%,#5A44D0 52%,#7F68EC 100%);
-  --sf-glow:0 8px 20px -12px rgba(90,68,208,.55);
-  background:#F4F3F0;
+  /* 配色ごとに差し替える変数（紫＝標準）。各配色は下の html.theme-sf.sfv-* で上書きする */
+  --acc-rgb:90,68,208;          /* アクセント色のRGB（影・薄い塗りに使う） */
+  --hl-rgb:124,99,236;          /* 見出しの蛍光ペン帯の色 */
+  --acc-soft:#B9ADF5;           /* アクセントの淡い色（グラフの棒など） */
+  --title-grad:linear-gradient(115deg,#1D1B24 0%,#2E2380 45%,#5A44D0 100%);
+  --bar-bg:rgba(255,255,255,.96);  /* 浮いたタブバーの地 */
+  --outer-bg:#E7E5E0;           /* PCでアプリの外側に見える地 */
+  --sf-glow:0 8px 20px -12px rgba(var(--acc-rgb),.55);
+  background:var(--bg);
 }
 html.theme-sf body{background:var(--bg)}
-@media (min-width:520px){ html.theme-sf{ background:#E7E5E0; } }
-html.theme-sf.is-desktop-layout{ background:#E7E5E0; }
+@media (min-width:520px){ html.theme-sf{ background:var(--outer-bg); } }
+html.theme-sf.is-desktop-layout{ background:var(--outer-bg); }
 
 /* ── 色：青の直書き部分を紫に揃える ── */
 html.theme-sf .hero:not(.all-done),
@@ -4074,24 +4086,24 @@ html.theme-sf .hero[style*="#1740B0"],
 html.theme-sf .achiev-hero,
 html.theme-sf .settings-hero{background:var(--sf-grad) !important;box-shadow:var(--sf-glow) !important}
 html.theme-sf .hero::before,html.theme-sf .achiev-hero::before,html.theme-sf .settings-hero::before{background:rgba(255,255,255,.07)}
-html.theme-sf .float-fab{background:var(--sf-grad);box-shadow:0 10px 24px -8px rgba(90,68,208,.6),0 2px 6px rgba(90,68,208,.2)}
-html.theme-sf .float-fab:active{box-shadow:0 4px 12px -4px rgba(90,68,208,.5)}
+html.theme-sf .float-fab{background:var(--sf-grad);box-shadow:0 10px 24px -8px rgba(var(--acc-rgb),.6),0 2px 6px rgba(var(--acc-rgb),.2)}
+html.theme-sf .float-fab:active{box-shadow:0 4px 12px -4px rgba(var(--acc-rgb),.5)}
 html.theme-sf .sheet-ok,
 html.theme-sf .expired-plan-keep,
-html.theme-sf [style*="linear-gradient(145deg,#4F8EF7,#1D4ED8)"]{background:var(--blue) !important;box-shadow:0 8px 18px -8px rgba(90,68,208,.6) !important}
-html.theme-sf .btn-ok{box-shadow:0 6px 16px -8px rgba(90,68,208,.6)}
-html.theme-sf .btn-ok[onclick="openNewStudySheet()"]{background:var(--blue) !important;box-shadow:0 8px 18px -8px rgba(90,68,208,.6) !important}
+html.theme-sf [style*="linear-gradient(145deg,#4F8EF7,#1D4ED8)"]{background:var(--blue) !important;box-shadow:0 8px 18px -8px rgba(var(--acc-rgb),.6) !important}
+html.theme-sf .btn-ok{box-shadow:0 6px 16px -8px rgba(var(--acc-rgb),.6)}
+html.theme-sf .btn-ok[onclick="openNewStudySheet()"]{background:var(--blue) !important;box-shadow:0 8px 18px -8px rgba(var(--acc-rgb),.6) !important}
 html.theme-sf .btn-start{border-color:transparent}
 html.theme-sf .card.due{border-left-color:var(--blue)}
-html.theme-sf .plan-row.due{background:linear-gradient(90deg,rgba(90,68,208,.06),transparent 60%)}
-html.theme-sf .study-bar-fill.tier-1{background:linear-gradient(180deg,#B9ADF5,var(--blue));box-shadow:0 2px 10px rgba(90,68,208,.3)}
-html.theme-sf .icrop-btn-ok{box-shadow:0 2px 10px rgba(90,68,208,.3)}
+html.theme-sf .plan-row.due{background:linear-gradient(90deg,rgba(var(--acc-rgb),.06),transparent 60%)}
+html.theme-sf .study-bar-fill.tier-1{background:linear-gradient(180deg,var(--acc-soft),var(--blue));box-shadow:0 2px 10px rgba(var(--acc-rgb),.3)}
+html.theme-sf .icrop-btn-ok{box-shadow:0 2px 10px rgba(var(--acc-rgb),.3)}
 html.theme-sf .pwa-icon{background:var(--sf-grad)}
-html.theme-sf .undo-bar-prog{background:#A898F2}
-html.theme-sf .undo-btn{background:rgba(168,152,242,.22);color:#BEB2F7}
+html.theme-sf .undo-bar-prog{background:var(--acc-soft)}
+html.theme-sf .undo-btn{background:rgba(var(--hl-rgb),.22);color:var(--acc-soft)}
 html.theme-sf .empty-icon{background:var(--blue-bg);box-shadow:none;color:var(--blue)}
 html.theme-sf .chip{border-color:transparent}
-html.theme-sf .step-dot.active{box-shadow:0 0 0 3px rgba(90,68,208,.18)}
+html.theme-sf .step-dot.active{box-shadow:0 0 0 3px rgba(var(--acc-rgb),.18)}
 
 /* ── カード・リスト：角を大きく、枠線をなくして影だけで浮かせる ── */
 html.theme-sf .card,
@@ -4218,7 +4230,7 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-bar{
   /* iPhoneの下端の余白（ホームバーの帯）に少しかかる位置まで下げ、下の空きを詰める */
   bottom:var(--float-bottom);
   height:66px;padding:6px;gap:2px;
-  background:rgba(255,255,255,.96);
+  background:var(--bar-bg);
   -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border:none;border-radius:33px;
   box-shadow:0 1px 2px rgba(35,30,60,.05),0 14px 34px -10px rgba(35,30,60,.22),0 0 0 1px rgba(35,30,60,.035);
@@ -4235,7 +4247,7 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn s
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn.on svg{transform:none}
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-lbl{font-size:10.5px;font-weight:700;letter-spacing:.2px}
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-btn.on{color:var(--blue)}
-html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tbadge{top:6px;left:calc(50% + 8px);box-shadow:0 0 0 2px #fff}
+html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tbadge{top:6px;left:calc(50% + 8px);box-shadow:0 0 0 2px var(--card)}
 
 /* ══ 文字を減らす：説明の小さな文字や、見出しと重複する表示を出さない ══ */
 .cal-toggle-sub,.plan-add-cta-sub,.backup-reminder-sub{display:none !important}
@@ -4263,18 +4275,81 @@ html.work-mode.wm-board-today .float-fab{display:none !important}
 html.theme-sf .nav-title{
   position:relative;display:inline-block;white-space:nowrap;
   font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1.15;padding:0 3px;
-  background:linear-gradient(115deg,#1D1B24 0%,#2E2380 45%,#5A44D0 100%);
+  background:var(--title-grad);
   -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
 }
 html.theme-sf .nav-title::after{
   content:'';position:absolute;left:0;right:-2px;bottom:1px;height:10px;border-radius:6px;z-index:-1;
-  background:linear-gradient(90deg,rgba(124,99,236,.30),rgba(124,99,236,.10) 85%,rgba(124,99,236,0));
+  background:linear-gradient(90deg,rgba(var(--hl-rgb),.30),rgba(var(--hl-rgb),.10) 85%,rgba(var(--hl-rgb),0));
 }
 html.theme-sf .nav-date{white-space:nowrap;font-size:12.5px}
 html.theme-sf .nav-actions{gap:8px !important;flex-shrink:0}
 
 /* iPhoneホーム画面アプリ：下端の色合わせ用の帯は、浮いたタブバーや中身に重ならないよう細くする */
 html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) #ios-edge-bottom{height:1px}
+
+/* ══════════════════════════════════════════════════════════════
+   配色バリエーション（すべて「標準＝紫」と同じデザインで、色だけを差し替える）
+   html に theme-sf と、次のどれか1つが付く：
+     sfv-blue（ブルー） / sfv-gold（ホワイト＆ゴールド） / sfv-red（レッド＆ホワイト） / sfv-dark（レッド＆ブラック）
+   ══════════════════════════════════════════════════════════════ */
+/* ブルー：すっきりした青。背景も少し青みのある白 */
+html.theme-sf.sfv-blue{
+  --bg:#F2F4F8; --outer-bg:#E2E6EE;
+  --blue:#2563EB; --blue-d:#1D4ED8; --blue-bg:#E8EFFD;
+  --acc-rgb:37,99,235; --hl-rgb:59,130,246; --acc-soft:#9DBCF8;
+  --lbl:#141A26;
+  --sf-grad:linear-gradient(135deg,#1740B0 0%,#2563EB 52%,#4F8EF7 100%);
+  --title-grad:linear-gradient(115deg,#141A26 0%,#1E3A8A 45%,#2563EB 100%);
+}
+/* ホワイト＆ゴールド：深い紺をアクセントに、見出しの帯やバッジの縁に金を効かせる */
+html.theme-sf.sfv-gold{
+  --bg:#F6F5F0; --outer-bg:#E8E5DA;
+  --blue:#0B2A5B; --blue-d:#071D40; --blue-bg:#E8ECF4;
+  --acc-rgb:11,42,91; --hl-rgb:212,166,42; --acc-soft:#9AAAC6;
+  --lbl:#0F1729;
+  --sf-grad:linear-gradient(135deg,#061A3D 0%,#0B2A5B 55%,#2A4C86 100%);
+  --title-grad:linear-gradient(115deg,#0A1630 0%,#0B2A5B 50%,#9A7514 100%);
+}
+html.theme-sf.sfv-gold .hero:not(.all-done),
+html.theme-sf.sfv-gold .float-fab{box-shadow:inset 0 0 0 1.5px rgba(212,166,42,.55),var(--sf-glow) !important}
+html.theme-sf.sfv-gold .tab-btn.on svg{color:#B88A12}
+/* レッド＆ホワイト：あたたかい白に深紅。見出しの帯は金 */
+html.theme-sf.sfv-red{
+  --bg:#F7F3F1; --outer-bg:#ECE4E1;
+  --blue:#C4161C; --blue-d:#A11217; --blue-bg:#FBEAEA;
+  --acc-rgb:196,22,28; --hl-rgb:212,167,58; --acc-soft:#EBA3A5;
+  --lbl:#22161A;
+  --sf-grad:linear-gradient(135deg,#8E0E13 0%,#C4161C 55%,#E2474C 100%);
+  --title-grad:linear-gradient(115deg,#24161A 0%,#7D0F14 45%,#C4161C 100%);
+}
+/* レッド＆ブラック：同じデザインのダーク版。黒に近い地に、明るめの赤 */
+html.theme-sf.sfv-dark{
+  color-scheme:dark;
+  --bg:#141317; --card:#1F1E23; --outer-bg:#0A090C;
+  --blue:#EF3E45; --blue-d:#D42A31; --blue-bg:rgba(239,62,69,.16);
+  --acc-rgb:239,62,69; --hl-rgb:239,62,69; --acc-soft:#F59498;
+  --lbl:#F4F2F6; --lbl2:rgba(244,240,248,.62); --lbl3:rgba(244,240,248,.38); --icon-muted:rgba(244,240,248,.52);
+  --sep:rgba(255,255,255,.08); --fill:rgba(255,255,255,.06);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px -12px rgba(0,0,0,.7);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 18px -10px rgba(0,0,0,.6);
+  --shadow-lg:0 10px 20px -6px rgba(0,0,0,.5),0 28px 56px -16px rgba(0,0,0,.8);
+  --card-bd:1px solid rgba(255,255,255,.05);
+  --bar-bg:rgba(31,30,35,.96);
+  --sf-grad:linear-gradient(135deg,#7E0F14 0%,#C9171E 50%,#F0444B 100%);
+  --title-grad:linear-gradient(115deg,#FFFFFF 0%,#FFE1E2 45%,#FF5A60 100%);
+}
+
+/* ダーク版の細部：オフのスイッチの溝、白地前提の部品 */
+html.theme-sf.sfv-dark .settings-switch{background:rgba(255,255,255,.18)}
+html.theme-sf.sfv-dark .settings-switch.on{background:var(--blue)}
+html.theme-sf.sfv-dark .seg{background:rgba(255,255,255,.07)}
+html.theme-sf.sfv-dark .seg-btn.on{background:#2B2A31;color:var(--lbl)}
+html.theme-sf.sfv-dark .tagf-chip{background:var(--card)}
+html.theme-sf.sfv-dark .card-when-chip.over{color:#FF8A8F;background:rgba(239,62,69,.14);border-color:rgba(239,62,69,.3)}
+html.theme-sf.sfv-dark .card-when-chip.fwd{color:#F7B955;background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3)}
+html.theme-sf.sfv-dark .btn-snooze,html.theme-sf.sfv-dark .btn-start{background:rgba(255,255,255,.07);color:var(--lbl2)}
+html.theme-sf.sfv-dark .nav-title::after{background:linear-gradient(90deg,rgba(var(--hl-rgb),.45),rgba(var(--hl-rgb),.14) 85%,rgba(var(--hl-rgb),0))}
 
 /* ══ ソフト＆パープル：PC（サイドバー表示）とスマホ横画面（左のレール） ══ */
 html.theme-sf.is-desktop-layout body{box-shadow:0 30px 70px -34px rgba(35,30,60,.28),0 0 0 1px rgba(35,30,60,.05)}
@@ -4284,7 +4359,7 @@ html.theme-sf.is-desktop-layout .tab-bar{
   -webkit-backdrop-filter:none;backdrop-filter:none;padding-top:24px;
 }
 html.theme-sf.is-desktop-layout .sidebar-brand{border-bottom-color:var(--sep)}
-html.theme-sf.is-desktop-layout .sidebar-brand-icon{background:var(--sf-grad) !important;color:#fff !important;border:none !important;border-radius:12px;box-shadow:0 6px 14px -6px rgba(90,68,208,.6)}
+html.theme-sf.is-desktop-layout .sidebar-brand-icon{background:var(--sf-grad) !important;color:#fff !important;border:none !important;border-radius:12px;box-shadow:0 6px 14px -6px rgba(var(--acc-rgb),.6)}
 html.theme-sf.is-desktop-layout .sidebar-brand-name{color:var(--lbl);font-weight:900;letter-spacing:-.2px}
 html.theme-sf.is-desktop-layout .tab-btn{border-radius:14px;min-height:48px}
 html.theme-sf.is-desktop-layout .tab-btn::before{border-radius:14px;background:var(--blue-bg)}
@@ -4294,7 +4369,7 @@ html.theme-sf.is-desktop-layout .nav-title{font-size:28px}
 html.theme-sf.is-desktop-layout .nav-actions button[aria-label="ToDoを追加"],
 html.theme-sf.is-desktop-layout .nav-actions .nav-tag-btn{background:var(--card) !important;border:none !important;color:var(--blue) !important;padding:8px 14px 8px 11px !important;box-shadow:var(--shadow-sm)}
 html.theme-sf.is-desktop-layout #nav-icon{border:none !important;border-radius:13px !important;background:var(--card) !important;color:var(--blue) !important;box-shadow:var(--shadow-sm)}
-html.theme-sf.is-desktop-layout .tab-btn:not(.on):hover{background:rgba(90,68,208,.05)}
+html.theme-sf.is-desktop-layout .tab-btn:not(.on):hover{background:rgba(var(--acc-rgb),.05)}
 /* スマホ横画面：左のレールも白く、見出しは少し控えめの大きさに */
 html.theme-sf.is-landscape-phone-layout .tab-bar{background:var(--card);border-right:none;box-shadow:6px 0 24px -16px rgba(35,30,60,.2)}
 html.theme-sf.is-landscape-phone-layout .tab-btn::before{background:var(--blue-bg)}
@@ -4433,10 +4508,11 @@ try{
 }catch(_){}
 try{ var _t=null; try{ _t=localStorage.getItem('fukushu-theme-v1'); }catch(_){} /* 未設定（や保存できない環境）は「標準」＝ソフト＆パープル */
   var _tm=document.querySelector('meta[name="theme-color"]');
-  if(_t==='rm'){ document.documentElement.classList.add('theme-rm'); _tm.setAttribute('content','#FFFFFF'); }
-  else if(_t==='p5'){ document.documentElement.classList.add('theme-p5'); _tm.setAttribute('content','#131215'); }
-  else if(_t==='mu'){ document.documentElement.classList.add('theme-mu'); _tm.setAttribute('content','#FFFFFF'); }
-  else if(_t!=='default'){ document.documentElement.classList.add('theme-sf'); _tm.setAttribute('content','#F4F3F0'); } }catch(_){}
+  /* どの配色も「標準」と同じデザイン（theme-sf）で、色だけ sfv-* で差し替える */
+  var _v={'default':['sfv-blue','#F2F4F8'],'rm':['sfv-gold','#F6F5F0'],'mu':['sfv-red','#F7F3F1'],'p5':['sfv-dark','#141317']}[_t];
+  document.documentElement.classList.add('theme-sf');
+  if(_v){ document.documentElement.classList.add(_v[0]); _tm.setAttribute('content',_v[1]); }
+  else _tm.setAttribute('content','#F4F3F0'); }catch(_){}
 /* Notionなどに埋め込まれて表示されているか（?embed=1 / ?embed=0 で強制も可） */
 try{ var _eq=new URLSearchParams(location.search).get('embed'), _em=false;
   if(_eq==='1') _em=true; else if(_eq==='0') _em=false;
@@ -4702,7 +4778,7 @@ try{ var _pc=null, _q=new URLSearchParams(location.search).get('pc');
    B5 fix: define proper large/small variants, no string.replace() hacks
 ══════════════════════════════════════════ */
 /* ══ App version ════════════════════════ */
-const APP_VERSION = 'v4.10.0';
+const APP_VERSION = 'v4.11.0';
 const APP_BUILD   = '2026-12-01';
 
 const IC = {
@@ -10523,7 +10599,7 @@ function _studyWeekHtml(){
   const weekTotal = bars.reduce((s,b)=>s+b.m,0);
   const weekAvg = Math.round(weekTotal/days);
   return `<div class="settings-section" style="margin-bottom:10px;padding:16px 16px 12px">
-    <div style="font-size:15px;font-weight:700;color:var(--lbl);margin-bottom:12px">1日平均　<span style="font-family:'Outfit',sans-serif;font-weight:800;color:#7C3AED">${fmtMinutesJa(weekAvg)}</span></div>
+    <div style="font-size:15px;font-weight:700;color:var(--lbl);margin-bottom:12px">1日平均　<span style="font-family:'Outfit',sans-serif;font-weight:800;color:var(--blue)">${fmtMinutesJa(weekAvg)}</span></div>
     <div style="display:flex;gap:6px;align-items:flex-end">${barHtml}</div>
   </div>`;
 }
@@ -12942,15 +13018,16 @@ function setTodayLayout(mode){
   render();
 }
 
-/* ══ カラーテーマ（標準 / レッド＆ブラック / ホワイト＆ゴールド / レッド＆ホワイト） ══
-   html に theme-p5 / theme-rm クラスを付け外しするだけで切り替わる。端末ごとの設定で、同期はしない。 */
+/* ══ カラーテーマ（標準 / ブルー / レッド＆ブラック / ホワイト＆ゴールド / レッド＆ホワイト） ══
+   すべて同じデザイン（html.theme-sf）で、色だけ html の sfv-* クラスで差し替える。端末ごとの設定で、同期はしない。 */
 const THEME_KEY = 'fukushu-theme-v1';
 const THEMES = {
-  sf:     { label:'標準',             meta:'#F4F3F0', sw:['#5A44D0','#F4F3F0'] },
-  default:{ label:'ブルー',           meta:'#F2F2F7', sw:['#2563EB','#F2F4F9'] },
-  p5:     { label:'レッド＆ブラック', meta:'#131215', sw:['#B8343B','#131215'] },
-  rm:     { label:'ホワイト＆ゴールド', meta:'#FFFFFF', sw:['#0B2A5B','#FFFFFF','#D4A62A'] },
-  mu:     { label:'レッド＆ホワイト', meta:'#FFFFFF', sw:['#C4161C','#FFFFFF','#D4A73A'] },
+  // どれも同じデザイン（theme-sf）で、色だけが違う。cls は html に付ける配色クラス
+  sf:     { label:'標準',             meta:'#F4F3F0', cls:'',         sw:['#5A44D0','#F4F3F0'] },
+  default:{ label:'ブルー',           meta:'#F2F4F8', cls:'sfv-blue', sw:['#2563EB','#F2F4F8'] },
+  p5:     { label:'レッド＆ブラック', meta:'#141317', cls:'sfv-dark', sw:['#EF3E45','#141317'] },
+  rm:     { label:'ホワイト＆ゴールド', meta:'#F6F5F0', cls:'sfv-gold', sw:['#0B2A5B','#F6F5F0','#D4A62A'] },
+  mu:     { label:'レッド＆ホワイト', meta:'#F7F3F1', cls:'sfv-red',  sw:['#C4161C','#F7F3F1','#D4A73A'] },
 };
 function getTheme(){
   // 未設定の人は「標準」（ソフト＆パープル）にする。選んだ人はその選択を尊重する
@@ -12961,12 +13038,12 @@ function getTheme(){
 }
 function applyTheme(t){
   const root=document.documentElement;
-  root.classList.toggle('theme-p5', t==='p5');
-  root.classList.toggle('theme-rm', t==='rm');
-  root.classList.toggle('theme-mu', t==='mu');
-  root.classList.toggle('theme-sf', t==='sf');
+  // 旧デザインの配色クラスは使わない（すべて theme-sf ＋ 色だけの sfv-*）
+  root.classList.remove('theme-p5','theme-rm','theme-mu');
+  root.classList.add('theme-sf');
+  Object.values(THEMES).forEach(v=>{ if(v.cls) root.classList.toggle(v.cls, v===THEMES[t]); });
   const m=document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', (THEMES[t]||THEMES.default).meta);
+  if(m) m.setAttribute('content', (THEMES[t]||THEMES.sf).meta);
 }
 function setTheme(t){
   if(!THEMES[t]) return;
@@ -12978,7 +13055,7 @@ function setTheme(t){
   setTimeout(()=>root.classList.remove('theme-switching'), 420);
   haptic('medium');
   renderSettings();
-  toast(IC.checkCircle, t==='default' ? '標準の配色に戻しました' : `${THEMES[t].label}に切り替えました`);
+  toast(IC.checkCircle, t==='sf' ? '標準の配色に戻しました' : `${THEMES[t].label}に切り替えました`);
 }
 function themeToggleHtml(){
   const cur=getTheme();
