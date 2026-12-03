@@ -789,29 +789,54 @@ html.is-desktop-layout:not(.pc-dense) .today-grid{grid-template-columns:repeat(a
 /* ══ Study week chart: 1日の勉強時間に応じた「豪華さ」演出 ═══
    通常(<3h)は既存の見た目のまま。3h以上から段階的に華やかにする。
    tier-1: 3–5h ちょっと派手 / tier-2: 5–8h 豪華 / tier-3: 8h〜 めちゃくちゃ豪華 */
-.study-bar-fill{position:relative}
+.study-bar-fill{position:relative;overflow:hidden}
+/* tier-1 (3h〜): 少し輝く。青グラデ＋つや */
 .study-bar-fill.tier-1{
   background:linear-gradient(180deg,#93C5FD,#2563EB);
   box-shadow:0 2px 10px rgba(37,99,235,.35)
 }
+.study-bar-fill.tier-1::before,
+.study-bar-fill.tier-2::before,
+.study-bar-fill.tier-3::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 45%)
+}
+/* tier-2 (5h〜): 虹色 */
 .study-bar-fill.tier-2{
-  background:linear-gradient(180deg,#FDE68A,#F59E0B);
-  box-shadow:0 3px 14px rgba(245,158,11,.45)
+  background:linear-gradient(180deg,#FF6B6B,#FFB347,#FFE66D,#6BCB77,#4D96FF,#9B5DE5);
+  box-shadow:0 3px 14px rgba(155,93,229,.45),0 0 8px rgba(255,179,71,.4)
 }
+/* tier-3 (8h〜): 輝かしすぎる。鮮やかな虹＋強いグロー＋きらめき */
 .study-bar-fill.tier-3{
-  background:linear-gradient(160deg,#FDE68A 0%,#F472B6 50%,#A78BFA 100%);
-  box-shadow:0 4px 18px rgba(244,114,182,.5);
-  animation:studyBarShine 1.7s ease-in-out infinite
+  background:linear-gradient(180deg,#FF3CAC,#FFB000,#FFF35C,#2BFF88,#00D4FF,#784BA0);
+  box-shadow:0 0 10px rgba(255,215,0,.9),0 0 22px rgba(255,60,172,.6),0 0 34px rgba(0,212,255,.45);
+  filter:saturate(1.3) brightness(1.08)
 }
-@keyframes studyBarShine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+.study-bar-fill.tier-3::before{background:linear-gradient(90deg,rgba(255,255,255,.5),transparent 50%)}
+.study-bar-fill.tier-3::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 25% 20%,#fff 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 70% 45%,#fff 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 35% 70%,#fff 0 1.2px,transparent 2.2px),
+    radial-gradient(circle at 80% 85%,#fff 0 1.5px,transparent 2.5px)
+}
 .study-bar-badge{
   position:absolute;left:50%;top:5px;transform:translateX(-50%);
   font-size:11px;line-height:1;white-space:nowrap;
   background:rgba(255,255,255,.75);border-radius:50%;
   width:18px;height:18px;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 1px 3px rgba(0,0,0,.15)
+  box-shadow:0 1px 3px rgba(0,0,0,.15);z-index:1
 }
 .study-bar-badge svg{width:11px;height:11px}
+/* グラフ上の合計時間ラベル */
+.study-bar-lbl.tier-2,.study-bar-lbl.tier-3{
+  background:linear-gradient(90deg,#FF6B6B,#FFB347,#6BCB77,#4D96FF,#9B5DE5);
+  -webkit-background-clip:text;background-clip:text;color:transparent !important
+}
+.study-bar-lbl.tier-3{font-size:11px !important;font-weight:900 !important;filter:drop-shadow(0 0 3px rgba(255,200,0,.7))}
+/* 8h〜の王冠 */
+.study-crown{display:block;width:22px;height:16px;margin:0 auto 1px;filter:drop-shadow(0 0 4px rgba(255,200,0,.9))}
 
 /* ══ Study log preview card (勉強の記録プレビュー) ═══ */
 .chat-thread-wrap{
@@ -4307,27 +4332,250 @@ html.theme-sf.sfv-blue{
   --sf-grad:linear-gradient(135deg,#1740B0 0%,#2563EB 52%,#4F8EF7 100%);
   --title-grad:linear-gradient(115deg,#141A26 0%,#1E3A8A 45%,#2563EB 100%);
 }
-/* ホワイト＆ゴールド：深い紺をアクセントに、見出しの帯やバッジの縁に金を効かせる */
+/* ホワイト＆ゴールド（白いユニフォーム × 金のエンブレム）
+   配分の目安：白 70%（地・カード）／金 20%（ヒーロー枠・主要ボタン・選択中・グラフ）／
+   紺 8%（文字・細い縁取り）／紫（モラード）2%（ヒーローの斜め帯だけ）。 */
 html.theme-sf.sfv-gold{
-  --bg:#F6F5F0; --outer-bg:#E8E5DA;
-  --blue:#0B2A5B; --blue-d:#071D40; --blue-bg:#E8ECF4;
-  --acc-rgb:11,42,91; --hl-rgb:212,166,42; --acc-soft:#9AAAC6;
+  --rmg-gold:#D4A62A; --rmg-gold-hi:#F6DA82; --rmg-gold-d:#8C6510; --rmg-gold-bg:#FFF5DA;
+  --rmg-navy:#0B2A5B; --rmg-purple:#5B2C8F;
+  --rmg-metal:linear-gradient(135deg,#A97A10 0%,#D9AC35 28%,#F7DD8C 50%,#D4A62A 72%,#B8860B 100%);
+  --bg:#FBFAF6; --outer-bg:#ECE8DC;
+  --blue:#0B2A5B; --blue-d:#071D40; --blue-bg:#FFF3D1; --blue-bd:rgba(212,166,42,.45);
+  --plan:#0B2A5B; --plan-d:#071D40; --plan-bg:#FFF3D1; --plan-bd:rgba(212,166,42,.45);
+  --acc-rgb:11,42,91; --hl-rgb:230,186,60; --acc-soft:#E7C86A;
   --lbl:#0F1729;
-  --sf-grad:linear-gradient(135deg,#061A3D 0%,#0B2A5B 55%,#2A4C86 100%);
-  --title-grad:linear-gradient(115deg,#0A1630 0%,#0B2A5B 50%,#9A7514 100%);
+  --card-bd:1px solid rgba(212,166,42,.16);
+  --sf-grad:var(--rmg-metal);
+  --sf-glow:0 10px 24px -12px rgba(169,122,16,.55);
+  --title-grad:linear-gradient(115deg,#0B2A5B 0%,#0B2A5B 40%,#B8860B 78%,#E2B93F 100%);
 }
-html.theme-sf.sfv-gold .hero:not(.all-done),
-html.theme-sf.sfv-gold .float-fab{box-shadow:inset 0 0 0 1.5px rgba(212,166,42,.55),var(--sf-glow) !important}
-html.theme-sf.sfv-gold .tab-btn.on svg{color:#B88A12}
-/* レッド＆ホワイト：あたたかい白に深紅。見出しの帯は金 */
+
+/* ── ヒーロー：白いユニフォーム。金の縁＋右に金・紫の斜め帯、文字は紺 ── */
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero),
+html.theme-sf.sfv-gold .achiev-hero,
+html.theme-sf.sfv-gold .settings-hero{
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    var(--rmg-metal) border-box !important;
+  border:2px solid transparent !important;
+  box-shadow:0 12px 28px -14px rgba(169,122,16,.55),0 2px 6px rgba(11,42,91,.06) !important;
+  padding-right:84px;
+}
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero)::before,
+html.theme-sf.sfv-gold .achiev-hero::before,
+html.theme-sf.sfv-gold .settings-hero::before{
+  width:26px;height:260%;top:-80%;right:30px;left:auto;bottom:auto;border-radius:0;
+  background:var(--rmg-metal);transform:rotate(28deg);opacity:1;
+}
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero)::after,
+html.theme-sf.sfv-gold .settings-hero::after{
+  content:'';position:absolute;pointer-events:none;
+  width:5px;height:260%;top:-80%;right:66px;left:auto;bottom:auto;border-radius:0;
+  background:var(--rmg-purple);transform:rotate(28deg);opacity:.9;
+}
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero) .hero-msg,
+html.theme-sf.sfv-gold .settings-hero-title,
+html.theme-sf.sfv-gold .achiev-stat-num{color:var(--rmg-navy) !important}
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero) .hero-sub,
+html.theme-sf.sfv-gold .settings-hero-sub,
+html.theme-sf.sfv-gold .achiev-stat-lbl,
+html.theme-sf.sfv-gold .achiev-hero-eyebrow{color:rgba(11,42,91,.62) !important}
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero) [style*="color:rgba(255,255,255,.7)"]{color:rgba(11,42,91,.6) !important}
+/* 総勉強時間などの大きな数字：紺→金のグラデーション文字 */
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero) [style*="color:#fff"]{
+  background:linear-gradient(100deg,#0B2A5B 0%,#0B2A5B 50%,#C9971F 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent !important;-webkit-text-fill-color:transparent;
+}
+/* ヒーロー内のアイコン枠 */
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero) [style*="rgba(255,255,255,.2)"],
+html.theme-sf.sfv-gold .hero:not(.all-done):not(.today-peek-hero) [style*="rgba(255,255,255,.18)"]{
+  background:var(--rmg-gold-bg) !important;color:var(--rmg-navy) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(212,166,42,.6) !important;border-color:rgba(212,166,42,.6) !important;
+}
+html.theme-sf.sfv-gold .study-hero-badge{background:var(--rmg-navy);color:var(--rmg-gold-hi)}
+
+/* 全部終えた日：金のトロフィー */
+html.theme-sf.sfv-gold .hero.all-done{
+  background:var(--rmg-metal) !important;
+  box-shadow:inset 0 -3px 0 #fff,inset 0 -5px 0 var(--rmg-navy),0 12px 28px -10px rgba(169,122,16,.6) !important;
+}
+html.theme-sf.sfv-gold .hero.all-done .hero-msg{color:var(--rmg-navy)}
+html.theme-sf.sfv-gold .hero.all-done .hero-sub{color:rgba(11,42,91,.78)}
+html.theme-sf.sfv-gold .all-done-icon-wrap{border-color:#fff;background:rgba(255,255,255,.4)}
+html.theme-sf.sfv-gold .hero-streak-line{background:var(--rmg-navy);color:var(--rmg-gold-hi)}
+/* 明日ビュー：紺の夜空に金 */
+html.theme-sf.sfv-gold .hero.today-peek-hero{
+  background:linear-gradient(135deg,#061A3D 0%,#0B2A5B 60%,#2A1A55 100%) !important;
+  box-shadow:inset 0 -3px 0 var(--rmg-gold),0 10px 24px -12px rgba(11,42,91,.5) !important;
+}
+html.theme-sf.sfv-gold .today-peek-eyebrow{color:var(--rmg-gold-hi)}
+
+/* ── 見出し ── */
+html.theme-sf.sfv-gold .nav-title::after{background:linear-gradient(90deg,rgba(230,186,60,.55),rgba(230,186,60,.18) 85%,rgba(230,186,60,0))}
+html.theme-sf.sfv-gold .sec{color:var(--rmg-navy)}
+
+/* ── 主要ボタン：金のメタリックに紺の文字 ── */
+html.theme-sf.sfv-gold .btn-ok,
+html.theme-sf.sfv-gold .sheet-ok,
+html.theme-sf.sfv-gold .edit-save,
+html.theme-sf.sfv-gold .ob-next,
+html.theme-sf.sfv-gold .tag-add-btn,
+html.theme-sf.sfv-gold .expired-plan-keep,
+html.theme-sf.sfv-gold .icrop-btn-ok,
+html.theme-sf.sfv-gold .btn-ok[onclick="openNewStudySheet()"],
+html.theme-sf.sfv-gold [style*="linear-gradient(145deg,#4F8EF7,#1D4ED8)"]{
+  background:var(--rmg-metal) !important;color:var(--rmg-navy) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 18px -8px rgba(169,122,16,.65) !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35);font-weight:800;
+}
+html.theme-sf.sfv-gold .btn-ok svg,html.theme-sf.sfv-gold .sheet-ok svg{color:var(--rmg-navy)}
+/* 浮いたボタン：金に白い縁 */
+html.theme-sf.sfv-gold .float-fab{
+  background:var(--rmg-metal) !important;color:var(--rmg-navy) !important;
+  box-shadow:0 0 0 3px #fff,0 0 0 4.5px rgba(212,166,42,.55),0 12px 26px -8px rgba(169,122,16,.7) !important;
+}
+html.theme-sf.sfv-gold .float-fab svg{color:var(--rmg-navy);stroke:var(--rmg-navy)}
+
+/* ── タブバー：白地に金の細線、選択中は淡い金のピル＋金のアイコン ── */
+html.theme-sf.sfv-gold:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-bar{
+  box-shadow:0 0 0 1px rgba(212,166,42,.35),0 14px 34px -10px rgba(11,42,91,.22) !important;
+}
+html.theme-sf.sfv-gold .tab-btn::before{background:linear-gradient(180deg,#FFF7DF,#FFEDB8) !important;box-shadow:inset 0 0 0 1px rgba(212,166,42,.45)}
+html.theme-sf.sfv-gold .tab-btn.on{color:var(--rmg-navy) !important}
+html.theme-sf.sfv-gold .tab-btn.on svg{color:#B8860B}
+
+/* ── カード・記録 ── */
+html.theme-sf.sfv-gold .card.todo::after,html.theme-sf.sfv-gold .card.fwd::after{background:var(--rmg-gold)}
+html.theme-sf.sfv-gold .chat-bubble{border-left-color:var(--rmg-gold)}
+html.theme-sf.sfv-gold .chat-bubble-meta,
+html.theme-sf.sfv-gold [style*="color:#7C3AED"]{color:var(--rmg-gold-d) !important}
+html.theme-sf.sfv-gold .chat-tag{background:var(--rmg-gold-bg);color:var(--rmg-gold-d)}
+html.theme-sf.sfv-gold .chat-avatar{background:var(--rmg-gold-bg);border-color:rgba(212,166,42,.6)}
+html.theme-sf.sfv-gold .settings-switch.on{background:var(--rmg-gold)}
+html.theme-sf.sfv-gold .tagf-chip.all.active{background:var(--rmg-navy);border-color:var(--rmg-navy);color:#fff}
+html.theme-sf.sfv-gold .cal-cell.today .cal-num{background:var(--rmg-navy);color:#fff;box-shadow:0 0 0 2px var(--rmg-gold)}
+html.theme-sf.sfv-gold .undo-bar-prog{background:var(--rmg-gold)}
+html.theme-sf.sfv-gold .undo-btn{color:var(--rmg-gold-hi)}
+
+/* ── 週グラフ：ふつうの日は淡い金、今日は紺、3h〜は金のメタリック ── */
+html.theme-sf.sfv-gold .study-bar-fill:not([class*="tier-"])[style*="var(--blue-bg)"]{border-color:rgba(212,166,42,.55) !important}
+html.theme-sf.sfv-gold .study-bar-fill.tier-1{background:var(--rmg-metal);box-shadow:0 3px 12px rgba(169,122,16,.45)}
+
+/* レッド＆ホワイト（赤いユニフォーム × 白いパンツ × 黒いソックス、金は差し色）
+   配分の目安：白 65%（地・カード）／赤 25%（ヒーロー・主要ボタン・選択中・グラフ）／
+   黒 8%（文字・浮いたボタン・今日のグラフ）／金 2%（ヒーローの縁取りの細線だけ）。 */
 html.theme-sf.sfv-red{
-  --bg:#F7F3F1; --outer-bg:#ECE4E1;
-  --blue:#C4161C; --blue-d:#A11217; --blue-bg:#FBEAEA;
-  --acc-rgb:196,22,28; --hl-rgb:212,167,58; --acc-soft:#EBA3A5;
-  --lbl:#22161A;
-  --sf-grad:linear-gradient(135deg,#8E0E13 0%,#C4161C 55%,#E2474C 100%);
-  --title-grad:linear-gradient(115deg,#24161A 0%,#7D0F14 45%,#C4161C 100%);
+  --mug-red:#DA020E; --mug-red-d:#A50009; --mug-red-hi:#FF3B3B; --mug-red-bg:#FFECEC;
+  --mug-black:#111111; --mug-gold:#F5C518;
+  --mug-kit:linear-gradient(135deg,#8E0008 0%,#C70010 38%,#DA020E 62%,#F2242B 100%);
+  --bg:#FAF9F8; --outer-bg:#E9E4E2;
+  --blue:#DA020E; --blue-d:#A50009; --blue-bg:#FFECEC; --blue-bd:rgba(218,2,14,.28);
+  --plan:#DA020E; --plan-d:#A50009; --plan-bg:#FFECEC; --plan-bd:rgba(218,2,14,.28);
+  --red:#DA020E;
+  --acc-rgb:218,2,14; --hl-rgb:218,2,14; --acc-soft:#F59A9E;
+  --lbl:#141414; --lbl2:rgba(20,20,20,.58); --lbl3:rgba(20,20,20,.38); --icon-muted:rgba(20,20,20,.5);
+  --card-bd:1px solid rgba(20,20,20,.05);
+  --sf-grad:var(--mug-kit);
+  --sf-glow:0 12px 26px -12px rgba(218,2,14,.6);
+  --title-grad:linear-gradient(115deg,#111 0%,#111 38%,#B0000B 70%,#E3141C 100%);
 }
+
+/* ── ヒーロー：赤いユニフォーム。下端は黒＋金の襟ライン、右に黒い斜め帯と白の細線 ── */
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero),
+html.theme-sf.sfv-red .achiev-hero,
+html.theme-sf.sfv-red .settings-hero{
+  background:var(--mug-kit) !important;
+  box-shadow:inset 0 -4px 0 var(--mug-black),inset 0 -6px 0 var(--mug-gold),0 14px 28px -14px rgba(218,2,14,.7) !important;
+  padding-right:84px;
+}
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero)::before,
+html.theme-sf.sfv-red .achiev-hero::before,
+html.theme-sf.sfv-red .settings-hero::before{
+  width:26px;height:260%;top:-80%;right:30px;left:auto;bottom:auto;border-radius:0;
+  background:var(--mug-black);transform:rotate(28deg);opacity:.92;
+}
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero)::after,
+html.theme-sf.sfv-red .settings-hero::after{
+  content:'';position:absolute;pointer-events:none;
+  width:5px;height:260%;top:-80%;right:66px;left:auto;bottom:auto;border-radius:0;
+  background:#fff;transform:rotate(28deg);opacity:.95;
+}
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero) .hero-msg{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero) .hero-sub{color:rgba(255,255,255,.85)}
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero) [style*="color:#fff"]{text-shadow:0 2px 6px rgba(80,0,0,.35)}
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero) [style*="rgba(255,255,255,.2)"],
+html.theme-sf.sfv-red .hero:not(.all-done):not(.today-peek-hero) [style*="rgba(255,255,255,.18)"]{
+  background:rgba(255,255,255,.16) !important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55) !important;
+}
+html.theme-sf.sfv-red .study-hero-badge{background:var(--mug-black);color:var(--mug-gold)}
+
+/* 全部終えた日：赤地に金（優勝の夜） */
+html.theme-sf.sfv-red .hero.all-done{
+  background:linear-gradient(135deg,#7A0007 0%,#C70010 50%,#E81C24 100%) !important;
+  box-shadow:inset 0 0 0 2px rgba(245,197,24,.75),0 14px 30px -10px rgba(218,2,14,.65) !important;
+}
+html.theme-sf.sfv-red .hero.all-done .hero-msg{color:#fff}
+html.theme-sf.sfv-red .hero.all-done .hero-sub{color:rgba(255,255,255,.85)}
+html.theme-sf.sfv-red .all-done-icon-wrap{border-color:var(--mug-gold)}
+html.theme-sf.sfv-red .hero-streak-line{background:var(--mug-black);color:var(--mug-gold)}
+/* 明日ビュー：黒い夜空に赤 */
+html.theme-sf.sfv-red .hero.today-peek-hero{
+  background:linear-gradient(135deg,#0B0B0B 0%,#1E1E1E 55%,#3A0004 100%) !important;
+  box-shadow:inset 0 -3px 0 var(--mug-red),0 10px 24px -12px rgba(0,0,0,.5) !important;
+}
+html.theme-sf.sfv-red .today-peek-eyebrow{color:var(--mug-red-hi)}
+
+/* ── 見出し ── */
+html.theme-sf.sfv-red .nav-title::after{background:linear-gradient(90deg,rgba(218,2,14,.28),rgba(218,2,14,.10) 85%,rgba(218,2,14,0))}
+html.theme-sf.sfv-red .sec{color:var(--mug-black)}
+
+/* ── 主要ボタン：赤に白文字 ── */
+html.theme-sf.sfv-red .btn-ok,
+html.theme-sf.sfv-red .sheet-ok,
+html.theme-sf.sfv-red .edit-save,
+html.theme-sf.sfv-red .ob-next,
+html.theme-sf.sfv-red .tag-add-btn,
+html.theme-sf.sfv-red .expired-plan-keep,
+html.theme-sf.sfv-red .icrop-btn-ok,
+html.theme-sf.sfv-red .btn-ok[onclick="openNewStudySheet()"],
+html.theme-sf.sfv-red [style*="linear-gradient(145deg,#4F8EF7,#1D4ED8)"]{
+  background:var(--mug-kit) !important;color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.22),0 8px 18px -8px rgba(218,2,14,.7) !important;
+  font-weight:800;
+}
+/* 浮いたボタン：黒（ソックス）に赤い縁 */
+html.theme-sf.sfv-red .float-fab{
+  background:linear-gradient(145deg,#2A2A2A,#0A0A0A) !important;color:#fff !important;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px var(--mug-red),0 12px 26px -8px rgba(0,0,0,.55) !important;
+}
+html.theme-sf.sfv-red .float-fab svg{color:#fff}
+
+/* ── タブバー：選択中は淡い赤のピル＋赤いアイコン、文字は黒 ── */
+html.theme-sf.sfv-red:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-bar{
+  box-shadow:0 0 0 1px rgba(218,2,14,.14),0 14px 34px -10px rgba(20,20,20,.25) !important;
+}
+html.theme-sf.sfv-red .tab-btn::before{background:linear-gradient(180deg,#FFF1F1,#FFDCDD) !important;box-shadow:inset 0 0 0 1px rgba(218,2,14,.22)}
+html.theme-sf.sfv-red .tab-btn.on{color:var(--mug-black) !important}
+html.theme-sf.sfv-red .tab-btn.on svg{color:var(--mug-red)}
+
+/* ── カード・記録 ── */
+html.theme-sf.sfv-red .card.todo::after,html.theme-sf.sfv-red .card.fwd::after{background:var(--mug-black)}
+html.theme-sf.sfv-red .chat-bubble{border-left-color:var(--mug-red)}
+html.theme-sf.sfv-red .chat-bubble-meta,
+html.theme-sf.sfv-red [style*="color:#7C3AED"]{color:var(--mug-red) !important}
+html.theme-sf.sfv-red .chat-tag{background:var(--mug-red-bg);color:var(--mug-red-d)}
+html.theme-sf.sfv-red .chat-avatar{background:var(--mug-red-bg);border-color:rgba(218,2,14,.4)}
+html.theme-sf.sfv-red .settings-row-icon{color:var(--mug-red) !important}
+html.theme-sf.sfv-red .settings-switch.on{background:var(--mug-red)}
+html.theme-sf.sfv-red .tagf-chip.all.active{background:var(--mug-black);border-color:var(--mug-black);color:#fff}
+html.theme-sf.sfv-red .cal-cell.today .cal-num{background:var(--mug-red);color:#fff;box-shadow:0 0 0 2px var(--mug-black)}
+html.theme-sf.sfv-red .undo-bar-prog{background:var(--mug-red)}
+html.theme-sf.sfv-red .undo-btn{color:#FF8A8F}
+
+/* ── 週グラフ：ふつうの日は淡い赤、今日は黒、3h〜は赤いユニフォーム ── */
+html.theme-sf.sfv-red .study-bar-fill:not([class*="tier-"])[style*="background:var(--blue)"]{background:var(--mug-black) !important}
+html.theme-sf.sfv-red .study-bar-fill.tier-1{background:var(--mug-kit);box-shadow:0 3px 12px rgba(218,2,14,.45)}
+
 /* レッド＆ブラック：同じデザインのダーク版。黒に近い地に、明るめの赤 */
 html.theme-sf.sfv-dark{
   color-scheme:dark;
@@ -10563,8 +10811,9 @@ function _studyBarTier(m){
   if(m>=180) return 1;
   return 0;
 }
-const STUDY_TIER_BADGE = {1:'', 2:IC.star, 3:IC.trophy};
-const STUDY_TIER_LABEL_COLOR = {1:'var(--blue)', 2:'#D97706', 3:'#DB2777'};
+const STUDY_TIER_BADGE = {1:'', 2:IC.star, 3:''};
+const STUDY_CROWN_SVG = `<svg class="study-crown" viewBox="0 0 24 18" aria-label="8時間以上"><defs><linearGradient id="studyCrownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3A0"/><stop offset=".55" stop-color="#FFC800"/><stop offset="1" stop-color="#D98E00"/></linearGradient></defs><path d="M2 6l5 4 5-8 5 8 5-4-2 10H4z" fill="url(#studyCrownG)" stroke="#B87400" stroke-width=".9" stroke-linejoin="round"/><circle cx="2" cy="6" r="1.6" fill="#FFC800"/><circle cx="12" cy="2" r="1.8" fill="#FFC800"/><circle cx="22" cy="6" r="1.6" fill="#FFC800"/><circle cx="8" cy="13" r="1.2" fill="#FF3CAC"/><circle cx="12" cy="12.5" r="1.4" fill="#00B4FF"/><circle cx="16" cy="13" r="1.2" fill="#2BD96B"/></svg>`;
+const STUDY_TIER_LABEL_COLOR = {1:'var(--blue)', 2:'#9B5DE5', 3:'#DB2777'};
 
 function _studyWeekHtml(){
   const days=7;
@@ -10577,6 +10826,7 @@ function _studyWeekHtml(){
     if(m>maxM) maxM=m;
   }
   const BAR_MAX_H=72;
+  const hasCrown=bars.some(b=>_studyBarTier(b.m)===3);
   const barHtml=bars.map(({d,m})=>{
     const date=new Date(d+'T00:00:00');
     const isToday=d===td();
@@ -10591,7 +10841,7 @@ function _studyWeekHtml(){
       ? `width:100%;height:${barH}px;border-radius:4px 4px 0 0;transition:height .3s;${isToday?'outline:2px solid var(--blue);outline-offset:1px;':''}`
       : `width:100%;height:${barH}px;background:${isToday?'var(--blue)':'var(--blue-bg)'};border-radius:4px 4px 0 0;border:${isToday||m===0?'none':'1.5px solid var(--blue-bd)'};transition:height .3s`;
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
-      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:700;line-height:1.25;color:${labelColor};min-height:26px;display:flex;align-items:flex-end;justify-content:center;text-align:center">${(m>0&&isToday)?fmtMinutes(m):''}</div>
+      <div style="min-height:${hasCrown?44:26}px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end">${tier===3?STUDY_CROWN_SVG:''}<div class="study-bar-lbl${tier>0?` tier-${tier}`:''}" style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:${isToday?800:700};line-height:1.25;color:${labelColor};text-align:center;white-space:nowrap">${m>0?fmtMinutes(m):''}</div></div>
       <div style="width:100%;height:${BAR_MAX_H}px;display:flex;align-items:flex-end">
         <div class="study-bar-fill${tier>0?` tier-${tier}`:''}" style="${fillStyle}">${badge?`<span class="study-bar-badge" style="display:flex;color:${labelColor}">${badge}</span>`:''}</div>
       </div>
