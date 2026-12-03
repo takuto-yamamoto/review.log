@@ -3765,6 +3765,37 @@ html.pc-dense #p-today[data-fit="2"] .plan-pace{display:none}
 html.pc-dense #p-today[data-fit="2"] .today-grid{--pc-col:196px}
 html.pc-dense #p-today[data-fit="2"] .today-grid .card-status-row{margin-bottom:5px}
 
+/* ══ PC向け表示：カード内の文字の並びを整える ══
+   以前は行を上下に均等に散らしていたため、タイトルがカードの真ん中に浮いたり、
+   並び順の指定がないメモがタイトルより上に出たりしていた。
+   ・上から「タイトル → メモ → タグ・進み具合」を詰めて並べる
+   ・期限チップ（左）と完了ボタン（右）は、いつもカードの下端の1行に置く
+   ・タイトルは文字を縮めず、同じ大きさで2行まで折り返す */
+html.pc-dense #p-today .today-grid .card{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:repeat(8,auto) 1fr;
+  align-content:stretch;row-gap:0;column-gap:8px;
+}
+html.pc-dense #p-today .today-grid .card > *{grid-column:1 / -1;margin-top:0}
+html.pc-dense #p-today .today-grid .card-top{margin-bottom:6px;align-items:flex-start}
+html.pc-dense #p-today .today-grid .todo-note-line{order:1;margin:-2px 0 6px;font-size:11.5px;line-height:1.45;color:var(--lbl2)}
+html.pc-dense #p-today .today-grid .card-status-row{grid-row:9;grid-column:1;align-self:end;justify-self:start;margin:6px 0 0 !important}
+html.pc-dense #p-today .today-grid .acts{grid-row:9;grid-column:2;align-self:end;margin:6px 0 0 !important}
+html.pc-dense #p-today .today-grid .card-name{
+  display:-webkit-box !important;-webkit-box-orient:vertical;-webkit-line-clamp:2 !important;
+  white-space:normal !important;overflow:hidden;word-break:break-word;
+  font-size:13.5px !important;line-height:1.4;font-weight:700;
+}
+html.pc-dense #p-today .today-grid .card-icon-row{margin-top:-2px}
+
+/* PC向け表示のみ：タイトルが短いカードは文字を大きく（JSの _sizeTodayCardNames が長さに応じてクラスを付ける）。
+   スマホはカードごとに大きさが変わると揃って見えないため、従来どおり同じ大きさのまま */
+html.pc-dense #p-today .today-grid .card-name.nm-m{font-size:15px !important;line-height:1.35}
+html.pc-dense #p-today .today-grid .card-name.nm-l{font-size:17px !important;line-height:1.3}
+html.pc-dense #p-today .today-grid .card-name.nm-xl{font-size:20px !important;line-height:1.25}
+html.pc-dense #p-today .today-grid .card-name .todo-half-tag{vertical-align:middle}
+
 /* ══ PC向け表示：今日タブ以外も含めた全体の最適化 ════════════════ */
 html.pc-dense .panel{padding-bottom:calc(14px + var(--safe-bottom)) !important}
 html.pc-dense #p-upcoming,html.pc-dense #p-study,html.pc-dense #p-settings,html.pc-dense #p-plan{container-type:inline-size}
@@ -4531,6 +4562,9 @@ html.theme-sf.sfv-gold .card.todo::after,html.theme-sf.sfv-gold .card.fwd::after
 /* 勉強記録の吹き出し */
 html.theme-sf.sfv-gold .chat-bubble-meta{color:var(--rm-navy)}
 html.theme-sf.sfv-gold .chat-tag{background:var(--rm-gold-bg);color:var(--rm-navy)}
+/* アプリのアイコン（PCのサイドバー・ホーム画面追加の案内）：紺に金の輪 */
+html.theme-sf.sfv-gold.is-desktop-layout .sidebar-brand-icon,
+html.theme-sf.sfv-gold .pwa-icon{background:var(--rm-navy) !important;color:#fff !important;box-shadow:0 0 0 2px var(--rm-gold),0 6px 14px -6px rgba(11,42,91,.5) !important}
 /* 総勉強時間のヒーローに出る称号バッジ */
 html.theme-sf.sfv-gold .study-hero-badge{background:var(--rm-navy);color:#fff}
 
@@ -9571,7 +9605,30 @@ function rToday(list, hasActive, allDone){
   _bindTodayPeekSwipe();
   _syncWorkBoardFab();
   layoutTagBoard();
+  _sizeTodayCardNames();
   fitTodayPanel();
+}
+
+/* 今日タブのカード：タイトルが短いほど文字を大きくする（余白が大きく空かないように）。
+   見た目の長さは「全角＝1、半角＝0.55」で数える。「長期」などの小さなバッジは数えない。 */
+function _cardNameUnits(el){
+  let t='';
+  el.childNodes.forEach(n=>{ if(n.nodeType===3) t+=n.textContent; });
+  t=t.trim();
+  let u=0;
+  for(const ch of t){ u += (ch.charCodeAt(0) < 0x2E80) ? 0.55 : 1; }
+  return u;
+}
+function _sizeTodayCardNames(){
+  const root=document.getElementById('p-today'); if(!root) return;
+  root.querySelectorAll('.today-grid .card-name').forEach(el=>{
+    el.classList.remove('nm-xl','nm-l','nm-m');
+    const u=_cardNameUnits(el);
+    if(!u) return;
+    if(u<=6) el.classList.add('nm-xl');
+    else if(u<=11) el.classList.add('nm-l');
+    else if(u<=18) el.classList.add('nm-m');
+  });
 }
 
 /* PC向け表示：今日タブの見出しカード（「今日の計画タスクがあります」など）を
@@ -9729,7 +9786,9 @@ function fitTodayPanel(){
 }
 // カード名・期限チップがはみ出すとき、最小サイズまで少しずつ文字を小さくする（それでも入らなければ「…」）
 function _pcFitText(root){
-  root.querySelectorAll('.today-grid .card-name, .today-grid .card-when-chip').forEach(el=>{
+  // タイトルは折り返して表示するため縮めない（縮めると大きさがカードごとにバラバラになる）
+  root.querySelectorAll('.today-grid .card-name').forEach(el=>{ el.style.fontSize=''; });
+  root.querySelectorAll('.today-grid .card-when-chip').forEach(el=>{
     el.style.fontSize='';
     let fs = parseFloat(getComputedStyle(el).fontSize) || 12;
     const min = el.classList.contains('card-name') ? 10.5 : 8.5;
