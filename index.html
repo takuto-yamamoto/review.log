@@ -4023,6 +4023,10 @@ html.in-embed .nav-hero-slot{flex:0 1 auto !important}
 html.in-embed .nav-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.in-embed .nav-actions{flex-shrink:0;gap:8px !important;margin-left:18px;padding-left:18px;border-left:1px solid var(--sep);align-self:center}
 html.in-embed .nav-actions .nav-date{order:-1;margin-right:4px}
+/* 幅が足りないとき見出しが「|」まで潰れていたので、見出しは縮めずに、ボタン類を次の行へ折り返す */
+html.in-embed .nav-row{flex-wrap:wrap;row-gap:8px}
+html.in-embed .nav-row > div:first-child{flex:0 0 auto;max-width:100%}
+html.in-embed .nav-title{flex-shrink:0;max-width:100%}
 /* ══ 記録シート：高さの低い画面（Notion埋め込み・スマホ横向きなど） ══════
    縦が狭いと、ボタン2段のフッターと大きなタイマーで入力欄がほぼ見えなくなるため、
    余白とタイマーを詰め、フッターを1行にまとめる。横幅に余裕があれば2列レイアウトにする。 */
@@ -4353,6 +4357,7 @@ html.theme-sf:not(.is-desktop-layout):not(.is-landscape-phone-layout) #ios-edge-
    配色バリエーション（すべて「標準＝紫」と同じデザインで、色だけを差し替える）
    html に theme-sf と、次のどれか1つが付く：
      sfv-blue（ブルー） / sfv-gold（ホワイト＆ゴールド） / sfv-red（レッド＆ホワイト） / sfv-dark（レッド＆ブラック）
+     sfv-xmas（クリスマス：毎年 12/19〜12/25 だけ）
    ══════════════════════════════════════════════════════════════ */
 /* ブルー：すっきりした青。背景も少し青みのある白 */
 html.theme-sf.sfv-blue{
@@ -4711,6 +4716,165 @@ html.theme-sf.sfv-dark .card-when-chip.fwd{color:#F7B955;background:rgba(245,158
 html.theme-sf.sfv-dark .btn-snooze,html.theme-sf.sfv-dark .btn-start{background:rgba(255,255,255,.07);color:var(--lbl2)}
 html.theme-sf.sfv-dark .nav-title::after{background:linear-gradient(90deg,rgba(var(--hl-rgb),.45),rgba(var(--hl-rgb),.14) 85%,rgba(var(--hl-rgb),0))}
 
+/* ══ クリスマス（期間限定：毎年 12/19〜12/25 の夜まで。期間外は選択肢にも出ない） ══
+   深い緑（もみの木）× 赤（リボン）× 金（オーナメント）× 白（雪）。
+   ヒーローは緑地に赤白のキャンディ帯と電飾、画面全体にうっすら雪を降らせる。 */
+html.theme-sf.sfv-xmas{
+  --xm-green:#0F5B3A; --xm-green-d:#083D27; --xm-green-hi:#1E8A57; --xm-green-bg:#E6F2EB;
+  --xm-red:#C8102E; --xm-red-d:#9A0B22; --xm-red-bg:#FCE9EC;
+  --xm-gold:#D9A92B; --xm-gold-hi:#F4CF5D;
+  --xm-tree:linear-gradient(135deg,#06331F 0%,#0B4D31 40%,#0F5B3A 65%,#1E7A4C 100%);
+  --xm-ribbon:linear-gradient(135deg,#8E0A1F 0%,#B30E29 45%,#C8102E 70%,#E2343F 100%);
+  --bg:#FBF8F3; --outer-bg:#E7EEE9;
+  --blue:#C8102E; --blue-d:#9A0B22; --blue-bg:#FCE9EC; --blue-bd:rgba(200,16,46,.26);
+  --plan:#0F5B3A; --plan-d:#083D27; --plan-bg:#E6F2EB; --plan-bd:rgba(15,91,58,.26);
+  --red:#C8102E;
+  --acc-rgb:200,16,46; --hl-rgb:217,169,43; --acc-soft:#7FB896;
+  --lbl:#17201B; --lbl2:rgba(23,32,27,.58); --lbl3:rgba(23,32,27,.36); --icon-muted:rgba(23,32,27,.5);
+  --card-bd:1px solid rgba(15,91,58,.06);
+  --sf-grad:var(--xm-tree);
+  --sf-glow:0 12px 26px -12px rgba(15,91,58,.6);
+  --title-grad:linear-gradient(115deg,#083D27 0%,#0F5B3A 40%,#9A0B22 75%,#C8102E 100%);
+}
+@media (min-width:520px){ html.theme-sf.sfv-xmas{ background:var(--outer-bg); } }
+
+/* ── 雪：画面全体にうっすら降らせる（操作の邪魔はしない） ── */
+html.theme-sf.sfv-xmas body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9990;
+  background-image:
+    radial-gradient(circle at 20px 30px,#fff 0 1.4px,rgba(150,180,205,.75) 1.5px 2.6px,transparent 3px),
+    radial-gradient(circle at 90px 120px,#fff 0 1px,rgba(150,180,205,.7) 1.1px 2px,transparent 2.4px),
+    radial-gradient(circle at 160px 70px,#fff 0 1.8px,rgba(150,180,205,.7) 1.9px 3.2px,transparent 3.6px),
+    radial-gradient(circle at 60px 180px,#fff 0 1.2px,rgba(150,180,205,.7) 1.3px 2.3px,transparent 2.7px),
+    radial-gradient(circle at 140px 210px,#fff 0 1.4px,rgba(150,180,205,.7) 1.5px 2.6px,transparent 3px);
+  background-size:220px 240px;
+  opacity:.8;
+  animation:xmasSnow 22s linear infinite;
+}
+@keyframes xmasSnow{ from{background-position:0 0} to{background-position:60px 240px} }
+@media (prefers-reduced-motion:reduce){ html.theme-sf.sfv-xmas body::before{animation:none;opacity:.5} }
+
+/* ── ヒーロー：もみの木の緑。右に赤白のキャンディ帯、下端に電飾、金の細線 ── */
+html.theme-sf.sfv-xmas .hero:not(.all-done):not(.today-peek-hero),
+html.theme-sf.sfv-xmas .achiev-hero,
+html.theme-sf.sfv-xmas .settings-hero{
+  background:
+    radial-gradient(1.8px 1.8px at 18% 22%,rgba(255,255,255,.55),transparent 70%),
+    radial-gradient(1.4px 1.4px at 42% 68%,rgba(255,255,255,.45),transparent 70%),
+    radial-gradient(2px 2px at 63% 30%,rgba(255,255,255,.5),transparent 70%),
+    radial-gradient(1.4px 1.4px at 8% 78%,rgba(255,255,255,.4),transparent 70%),
+    var(--xm-tree) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(217,169,43,.55),0 14px 28px -14px rgba(8,61,39,.75) !important;
+  padding-right:84px;padding-bottom:26px;
+}
+html.theme-sf.sfv-xmas .hero:not(.all-done):not(.today-peek-hero)::before,
+html.theme-sf.sfv-xmas .achiev-hero::before,
+html.theme-sf.sfv-xmas .settings-hero::before{
+  width:28px;height:260%;top:-80%;right:30px;left:auto;bottom:auto;border-radius:0;
+  background:repeating-linear-gradient(0deg,#fff 0 9px,var(--xm-red) 9px 18px);
+  transform:rotate(28deg);opacity:.95;
+  box-shadow:0 0 0 1.5px rgba(217,169,43,.7);
+}
+/* 電飾：下端に赤・金・白・緑の小さな電球 */
+html.theme-sf.sfv-xmas .hero:not(.all-done):not(.today-peek-hero)::after,
+html.theme-sf.sfv-xmas .achiev-hero::after,
+html.theme-sf.sfv-xmas .settings-hero::after{
+  content:'';position:absolute;pointer-events:none;border-radius:0;
+  left:0;right:0;bottom:6px;top:auto;width:auto;height:12px;
+  background:
+    radial-gradient(circle at 7px 7px,#FF4B5C 0 3.2px,rgba(255,75,92,.35) 3.3px 5.5px,transparent 6px) 0 0/56px 12px repeat-x,
+    radial-gradient(circle at 21px 5px,#F4CF5D 0 3.2px,rgba(244,207,93,.35) 3.3px 5.5px,transparent 6px) 0 0/56px 12px repeat-x,
+    radial-gradient(circle at 35px 7px,#FFFFFF 0 3.2px,rgba(255,255,255,.35) 3.3px 5.5px,transparent 6px) 0 0/56px 12px repeat-x,
+    radial-gradient(circle at 49px 5px,#6EE7A0 0 3.2px,rgba(110,231,160,.35) 3.3px 5.5px,transparent 6px) 0 0/56px 12px repeat-x,
+    linear-gradient(transparent 4px,rgba(0,0,0,.35) 4px 5px,transparent 5px);
+  animation:xmasTwinkle 2.4s ease-in-out infinite;
+}
+@keyframes xmasTwinkle{ 0%,100%{opacity:1} 50%{opacity:.6} }
+@media (prefers-reduced-motion:reduce){ html.theme-sf.sfv-xmas .hero::after,html.theme-sf.sfv-xmas .achiev-hero::after,html.theme-sf.sfv-xmas .settings-hero::after{animation:none} }
+html.theme-sf.sfv-xmas .hero:not(.all-done):not(.today-peek-hero) .hero-msg{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+html.theme-sf.sfv-xmas .hero:not(.all-done):not(.today-peek-hero) .hero-sub{color:rgba(255,255,255,.86)}
+html.theme-sf.sfv-xmas .hero:not(.all-done):not(.today-peek-hero) [style*="rgba(255,255,255,.2)"],
+html.theme-sf.sfv-xmas .hero:not(.all-done):not(.today-peek-hero) [style*="rgba(255,255,255,.18)"]{
+  background:rgba(255,255,255,.14) !important;box-shadow:inset 0 0 0 1.5px rgba(244,207,93,.6) !important;
+}
+html.theme-sf.sfv-xmas .study-hero-badge{background:var(--xm-red);color:#fff}
+
+/* 全部終えた日：赤いリボンに金（プレゼント） */
+html.theme-sf.sfv-xmas .hero.all-done{
+  background:var(--xm-ribbon) !important;
+  box-shadow:inset 0 0 0 2px rgba(244,207,93,.8),0 14px 30px -10px rgba(200,16,46,.6) !important;
+}
+html.theme-sf.sfv-xmas .hero.all-done .hero-msg{color:#fff}
+html.theme-sf.sfv-xmas .hero.all-done .hero-sub{color:rgba(255,255,255,.86)}
+html.theme-sf.sfv-xmas .all-done-icon-wrap{border-color:var(--xm-gold-hi)}
+html.theme-sf.sfv-xmas .hero-streak-line{background:var(--xm-green-d);color:var(--xm-gold-hi)}
+/* 明日ビュー：聖夜の空 */
+html.theme-sf.sfv-xmas .hero.today-peek-hero{
+  background:
+    radial-gradient(1.6px 1.6px at 20% 30%,#fff,transparent 70%),
+    radial-gradient(1.2px 1.2px at 55% 20%,#fff,transparent 70%),
+    radial-gradient(2px 2px at 80% 45%,var(--xm-gold-hi),transparent 70%),
+    linear-gradient(135deg,#0A1630 0%,#132447 55%,#083D27 100%) !important;
+  box-shadow:inset 0 -3px 0 var(--xm-gold),0 10px 24px -12px rgba(0,0,0,.5) !important;
+}
+html.theme-sf.sfv-xmas .today-peek-eyebrow{color:var(--xm-gold-hi)}
+
+/* ── 見出し：金の蛍光ペン、タイトル横に小さな星 ── */
+html.theme-sf.sfv-xmas .nav-title::after{background:linear-gradient(90deg,rgba(217,169,43,.38),rgba(217,169,43,.12) 85%,rgba(217,169,43,0))}
+html.theme-sf.sfv-xmas .sec{color:var(--xm-green-d)}
+
+/* ── 主要ボタン：赤いリボン ── */
+html.theme-sf.sfv-xmas .btn-ok,
+html.theme-sf.sfv-xmas .sheet-ok,
+html.theme-sf.sfv-xmas .edit-save,
+html.theme-sf.sfv-xmas .ob-next,
+html.theme-sf.sfv-xmas .tag-add-btn,
+html.theme-sf.sfv-xmas .expired-plan-keep,
+html.theme-sf.sfv-xmas .icrop-btn-ok,
+html.theme-sf.sfv-xmas .btn-ok[onclick="openNewStudySheet()"],
+html.theme-sf.sfv-xmas [style*="linear-gradient(145deg,#4F8EF7,#1D4ED8)"]{
+  background:var(--xm-ribbon) !important;color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.2),0 8px 18px -8px rgba(200,16,46,.65) !important;
+  font-weight:800;
+}
+/* 浮いたボタン：緑のオーナメントに金の輪 */
+html.theme-sf.sfv-xmas .float-fab{
+  background:radial-gradient(circle at 35% 30%,#2FA36A 0%,#0F5B3A 55%,#06331F 100%) !important;color:#fff !important;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px var(--xm-gold),0 12px 26px -8px rgba(8,61,39,.6) !important;
+}
+html.theme-sf.sfv-xmas .float-fab svg{color:#fff}
+
+/* ── タブバー：上端に金の細線、選択中は淡い赤＋赤いアイコン ── */
+html.theme-sf.sfv-xmas:not(.is-desktop-layout):not(.is-landscape-phone-layout) .tab-bar{
+  box-shadow:0 0 0 1px rgba(15,91,58,.14),inset 0 2px 0 rgba(217,169,43,.55),0 14px 34px -10px rgba(8,61,39,.28) !important;
+}
+html.theme-sf.sfv-xmas .tab-btn::before{background:linear-gradient(180deg,#FFF3F4,#FDDDE2) !important;box-shadow:inset 0 0 0 1px rgba(200,16,46,.22)}
+html.theme-sf.sfv-xmas .tab-btn.on{color:var(--xm-green-d) !important}
+html.theme-sf.sfv-xmas .tab-btn.on svg{color:var(--xm-red)}
+html.theme-sf.sfv-xmas.is-desktop-layout .sidebar-brand-icon{background:var(--xm-tree) !important;box-shadow:0 0 0 2px var(--xm-gold),0 6px 14px -6px rgba(8,61,39,.6)}
+
+/* ── カード・記録 ── */
+html.theme-sf.sfv-xmas .card.todo::after,html.theme-sf.sfv-xmas .card.fwd::after{background:var(--xm-green)}
+html.theme-sf.sfv-xmas .chat-bubble{border-left-color:var(--xm-green)}
+html.theme-sf.sfv-xmas .chat-bubble-meta,
+html.theme-sf.sfv-xmas [style*="color:#7C3AED"]{color:var(--xm-green) !important}
+html.theme-sf.sfv-xmas .chat-tag{background:var(--xm-green-bg);color:var(--xm-green-d)}
+html.theme-sf.sfv-xmas .chat-avatar{background:var(--xm-green-bg);border-color:rgba(15,91,58,.4)}
+html.theme-sf.sfv-xmas .settings-row-icon{color:var(--xm-green) !important}
+html.theme-sf.sfv-xmas .settings-switch.on{background:var(--xm-green)}
+html.theme-sf.sfv-xmas .tagf-chip.all.active{background:var(--xm-green);border-color:var(--xm-green);color:#fff}
+html.theme-sf.sfv-xmas .cal-cell.today .cal-num{background:var(--xm-red);color:#fff;box-shadow:0 0 0 2px var(--xm-gold)}
+html.theme-sf.sfv-xmas .undo-bar-prog{background:var(--xm-red)}
+html.theme-sf.sfv-xmas .undo-btn{color:#FF8A96}
+
+/* ── 週グラフ：ふつうの日は淡い緑、今日は赤、3h〜は金の縁つきの緑 ── */
+html.theme-sf.sfv-xmas .study-bar-fill:not([class*="tier-"])[style*="background:var(--blue)"]{background:var(--xm-red) !important}
+html.theme-sf.sfv-xmas .study-bar-fill.tier-1{background:var(--xm-tree);box-shadow:0 0 0 1.5px var(--xm-gold),0 3px 12px rgba(15,91,58,.45)}
+
+/* ── 設定のカラー選択：期間限定のしるし ── */
+.theme-opt{position:relative}
+.theme-opt-limited{position:absolute;top:5px;right:5px;font-size:9px;font-weight:800;line-height:1;padding:3px 5px;border-radius:6px;background:#C8102E;color:#fff;letter-spacing:.2px}
+
 /* ══ ソフト＆パープル：PC（サイドバー表示）とスマホ横画面（左のレール） ══ */
 html.theme-sf.is-desktop-layout body{box-shadow:0 30px 70px -34px rgba(35,30,60,.28),0 0 0 1px rgba(35,30,60,.05)}
 html.theme-sf.is-desktop-layout .tab-bar{
@@ -4869,7 +5033,11 @@ try{
 try{ var _t=null; try{ _t=localStorage.getItem('fukushu-theme-v1'); }catch(_){} /* 未設定（や保存できない環境）は「標準」＝ソフト＆パープル */
   var _tm=document.querySelector('meta[name="theme-color"]');
   /* どの配色も「標準」と同じデザイン（theme-sf）で、色だけ sfv-* で差し替える */
-  var _v={'default':['sfv-blue','#F2F4F8'],'rm':['sfv-gold','#F6F5F0'],'mu':['sfv-red','#F7F3F1'],'p5':['sfv-dark','#141317']}[_t];
+  /* クリスマス期間（毎年 12/19〜12/25）は、その年に別の配色を選び直していなければクリスマスにする */
+  var _nd=new Date(); if(_nd.getMonth()===11 && _nd.getDate()>=19 && _nd.getDate()<=25){
+    var _xo=null; try{ _xo=localStorage.getItem('fukushu-theme-xmas-off-'+_nd.getFullYear()); }catch(_){}
+    if(_xo!=='1') _t='xmas'; }
+  var _v={'default':['sfv-blue','#F2F4F8'],'rm':['sfv-gold','#F6F5F0'],'mu':['sfv-red','#F7F3F1'],'p5':['sfv-dark','#141317'],'xmas':['sfv-xmas','#FBF8F3']}[_t];
   document.documentElement.classList.add('theme-sf');
   if(_v){ document.documentElement.classList.add(_v[0]); _tm.setAttribute('content',_v[1]); }
   else _tm.setAttribute('content','#F4F3F0'); }catch(_){}
@@ -13413,13 +13581,30 @@ const THEMES = {
   p5:     { label:'レッド＆ブラック', meta:'#141317', cls:'sfv-dark', sw:['#EF3E45','#141317'] },
   rm:     { label:'ホワイト＆ゴールド', meta:'#F6F5F0', cls:'sfv-gold', sw:['#0B2A5B','#F6F5F0','#D4A62A'] },
   mu:     { label:'レッド＆ホワイト', meta:'#F7F3F1', cls:'sfv-red',  sw:['#C4161C','#F7F3F1','#D4A73A'] },
+  // 期間限定（毎年 12/19〜12/25 の夜まで）。期間外は選択肢に出さず、選んでいた人も元の配色に戻る
+  xmas:   { label:'クリスマス',       meta:'#FBF8F3', cls:'sfv-xmas', sw:['#0F5B3A','#C8102E','#D9A92B'], limited:true },
 };
-function getTheme(){
-  // 未設定の人は「標準」（ソフト＆パープル）にする。選んだ人はその選択を尊重する
+/* クリスマス期間：端末の日付で 12/19 0:00 〜 12/25 23:59 */
+function isXmasSeason(d){
+  d = d || new Date();
+  return d.getMonth()===11 && d.getDate()>=19 && d.getDate()<=25;
+}
+// 期間中に別の配色を選んだら、その年はもうクリスマスにしない（選んだ配色を尊重する）
+function xmasOffKey(){ return 'fukushu-theme-xmas-off-' + new Date().getFullYear(); }
+function getSavedTheme(){
   try {
     const v = localStorage.getItem(THEME_KEY);
     return (v==='default' || v==='p5' || v==='rm' || v==='mu') ? v : 'sf';
   } catch { return 'sf'; }
+}
+function getTheme(){
+  // 未設定の人は「標準」（ソフト＆パープル）。選んだ人はその選択を尊重する。
+  // クリスマス期間中は、その年に別の配色を選び直していなければ「クリスマス」が初期設定
+  if(isXmasSeason()){
+    let off=null; try { off = localStorage.getItem(xmasOffKey()); } catch {}
+    if(off!=='1') return 'xmas';
+  }
+  return getSavedTheme();
 }
 function applyTheme(t){
   const root=document.documentElement;
@@ -13432,8 +13617,15 @@ function applyTheme(t){
 }
 function setTheme(t){
   if(!THEMES[t]) return;
+  if(t==='xmas' && !isXmasSeason()) return;
   if(getTheme()===t) return;
-  try { localStorage.setItem(THEME_KEY, t); } catch {}
+  if(t==='xmas'){
+    // クリスマスは保存しない（期間が終われば、いつもの配色に自動で戻るように）
+    try { localStorage.removeItem(xmasOffKey()); } catch {}
+  } else {
+    try { localStorage.setItem(THEME_KEY, t); } catch {}
+    if(isXmasSeason()){ try { localStorage.setItem(xmasOffKey(), '1'); } catch {} }
+  }
   const root=document.documentElement;
   root.classList.add('theme-switching');
   applyTheme(t);
@@ -13444,11 +13636,24 @@ function setTheme(t){
 }
 function themeToggleHtml(){
   const cur=getTheme();
-  return Object.entries(THEMES).map(([k,v])=>`
+  return Object.entries(THEMES).filter(([k])=>k!=='xmas' || isXmasSeason()).map(([k,v])=>`
         <button class="theme-opt${cur===k?' on':''}" onclick="setTheme('${k}')" aria-pressed="${cur===k}">
-          <span class="theme-swatch">${v.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${v.label.replace('＆','<br>＆')}</span>
+          ${v.limited?'<span class="theme-opt-limited">期間限定</span>':''}<span class="theme-swatch">${v.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${v.label.replace('＆','<br>＆')}</span>
         </button>`).join('');
 }
+/* 開いたまま日付をまたいだとき（12/19 になった・12/26 になった）も配色を切り替える */
+(function(){
+  let lastSeason = isXmasSeason();
+  function checkXmasSeason(){
+    const now = isXmasSeason();
+    if(now === lastSeason) return;
+    lastSeason = now;
+    applyTheme(getTheme());
+    try { renderSettings(); } catch {}
+  }
+  setInterval(checkXmasSeason, 60*1000);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkXmasSeason(); });
+})();
 
 /* ══ 今日タブのタグ絞り込み設定 ══
    予定タブと同じタグチップUIを今日タブにも表示するかどうか。デフォルトはON。 */
